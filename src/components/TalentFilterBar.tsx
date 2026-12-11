@@ -1,4 +1,4 @@
-import { Eye, EyeOff, RotateCcw, Search } from 'lucide-react';
+import { RotateCcw, Search } from 'lucide-react';
 import type { TalentFilters, TalentStats } from '../types/talent';
 
 interface TalentFilterBarProps {
@@ -6,8 +6,6 @@ interface TalentFilterBarProps {
   stats: TalentStats;
   hubOptions: string[];
   filteredCount: number;
-  showFullSensitive: boolean;
-  onToggleSensitive: () => void;
   onChangeFilters: (next: TalentFilters) => void;
   onResetFilters: () => void;
 }
@@ -17,8 +15,6 @@ export function TalentFilterBar({
   stats,
   hubOptions,
   filteredCount,
-  showFullSensitive,
-  onToggleSensitive,
   onChangeFilters,
   onResetFilters,
 }: TalentFilterBarProps) {
@@ -137,24 +133,6 @@ export function TalentFilterBar({
               </option>
             ))}
           </select>
-
-          <button
-            type="button"
-            onClick={onToggleSensitive}
-            className="inline-flex items-center justify-center gap-1.5 rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap"
-          >
-            {showFullSensitive ? (
-              <>
-                <EyeOff className="h-3.5 w-3.5 text-slate-500" />
-                <span>Samarkan NIK</span>
-              </>
-            ) : (
-              <>
-                <Eye className="h-3.5 w-3.5 text-slate-500" />
-                <span>Tampilkan Penuh</span>
-              </>
-            )}
-          </button>
         </div>
       </div>
 

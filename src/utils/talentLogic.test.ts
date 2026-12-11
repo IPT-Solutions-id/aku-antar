@@ -35,8 +35,8 @@ import { buildAttendanceRecapWorkbook } from './excelExport';
 import {
   isServerlessRuntime,
   resolveDatabasePaths,
-} from '../server/createApiApp.ts';
-import apiApp from '../../api/index.ts';
+} from '../server/createApiApp.js';
+import apiApp from '../../api/index.js';
 import type {
   DailyPlacementMetric,
   ShiftAttendanceSession,
@@ -542,5 +542,28 @@ test('Vercel serverless storage resolver uses tmp directory on Vercel and local 
 
   // Verify Vercel API entrypoint exports a callable Express handler
   assert.equal(typeof apiApp, 'function');
+});
+
+test('Vercel API Express handler responds 200 OK JSON on /api/health', async () => {
+  const server = apiApp.listen(0, '127.0.0.1');
+  try {
+    await new Promise<void>((resolve) => server.once('listening', resolve));
+    const address = server.address();
+    assert.ok(address && typeof address === 'object');
+    const res = await fetch(`http://127.0.0.1:${address.port}/api/health`);
+    assert.equal(res.status, 200);
+    const body = (await res.json()) as {
+      status: string;
+      app: string;
+      hasBundledCache: boolean;
+    };
+    assert.equal(body.status, 'ok');
+    assert.equal(body.app, 'AKU ANTAR');
+    assert.equal(body.hasBundledCache, true);
+  } finally {
+    await new Promise<void>((resolve, reject) =>
+      server.close((err) => (err ? reject(err) : resolve())),
+    );
+  }
 });
 

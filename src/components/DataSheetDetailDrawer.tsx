@@ -130,8 +130,10 @@ export function DataSheetDetailDrawer({
             </h3>
             <dl className="divide-y divide-slate-100 text-xs">
               {regularEntries.map(({ col, val }) => {
+                const canMask =
+                  col.sensitive && col.kind !== 'nik' && col.kind !== 'phone';
                 const shownVal =
-                  col.sensitive && !showFullSensitive
+                  canMask && !showFullSensitive
                     ? maskSheetCellValue(val, col.kind)
                     : val;
                 const waUrl =

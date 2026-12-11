@@ -6,6 +6,7 @@ import {
   filterSheetRows,
   generateParsedSheetCsv,
   getSheetCategory,
+  isSensitiveColumn,
   maskSheetCellValue,
   parseCsvBufferAsSheet,
   parseRawGridSheet,
@@ -111,6 +112,12 @@ test('parseRawGridSheet flags E+15 NIK, duplicate NIK, swapped rekening, and dum
   });
   assert.equal(onBoardOnly.length, 1);
   assert.equal(onBoardOnly[0].record['Nama Lengkap'], 'Rizal Rinaldi');
+});
+
+test('isSensitiveColumn never masks NIK or WhatsApp numbers', () => {
+  assert.equal(isSensitiveColumn('NIK KTP', 'nik'), false);
+  assert.equal(isSensitiveColumn('Nomor Whatsapp Aktif', 'phone'), false);
+  assert.equal(isSensitiveColumn('No Rekening', 'rekening'), true);
 });
 
 test('maskSheetCellValue and generateParsedSheetCsv preserve data formats cleanly', () => {

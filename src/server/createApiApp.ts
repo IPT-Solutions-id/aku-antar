@@ -2,6 +2,7 @@ import express from 'express';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type {
   DailyPlacementMetric,
   ShiftAttendanceFormInput,
@@ -16,16 +17,16 @@ import {
   extractTalentsFromWorkbook,
   isLegacyDummySessionId,
   isLegacyDummyTalentId,
-} from '../utils/sheetDashboardSync.ts';
+} from '../utils/sheetDashboardSync.js';
 import {
   validateSessionAttendanceConflicts,
   validateTalentInput,
-} from '../utils/talentLogic.ts';
+} from '../utils/talentLogic.js';
 import {
   getSheetTabsPayload,
   getSheetWorkbookState,
   getSingleSheetPayload,
-} from './sheetService.ts';
+} from './sheetService.js';
 
 export interface PersistedDatabase {
   talents: TalentRecord[];
@@ -221,10 +222,20 @@ export function createApiApp() {
 
   app.get('/api/health', (_req, res) => {
     const { mode } = resolveDatabasePaths();
+    const moduleRoot = path.resolve(
+      path.dirname(fileURLToPath(import.meta.url)),
+      '..',
+      '..',
+    );
+    const hasBundledCache =
+      fs.existsSync(path.resolve(process.cwd(), 'data', 'sheets-cache.xlsx')) ||
+      fs.existsSync(path.resolve(moduleRoot, 'data', 'sheets-cache.xlsx'));
     res.json({
       status: 'ok',
       app: 'AKU ANTAR',
       storageMode: mode,
+      serverless: isServerlessRuntime(),
+      hasBundledCache,
     });
   });
 

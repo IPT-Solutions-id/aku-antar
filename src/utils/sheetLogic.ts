@@ -8,8 +8,8 @@ import type {
   SheetKpiItem,
   SheetRowAnomaly,
   SheetTabMeta,
-} from '../types/sheet';
-import { formatCsvCell } from './talentLogic';
+} from '../types/sheet.js';
+import { formatCsvCell } from './talentLogic.js';
 
 export const SPREADSHEET_ID = '1cU12XOXJWwZDhB595_M3pqmPMh0O3006WwmeOU6fNxE';
 export const SPREADSHEET_EDIT_URL = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/edit?usp=drivesdk`;
@@ -185,7 +185,7 @@ export function detectColumnKind(label: string, sampleValues: string[]): SheetCo
 }
 
 export function isSensitiveColumn(label: string, kind: SheetColumnKind): boolean {
-  if (kind === 'nik' || kind === 'rekening' || kind === 'phone') {
+  if (kind === 'rekening') {
     return true;
   }
   const lower = label.toLowerCase();

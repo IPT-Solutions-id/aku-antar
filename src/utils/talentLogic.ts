@@ -16,7 +16,7 @@ import type {
   TalentRecord,
   TalentStats,
   ValidationResult,
-} from '../types/talent';
+} from '../types/talent.js';
 
 export function computeTalentStats(talents: TalentRecord[]): TalentStats {
   let totalKurir = 0;

@@ -1,4 +1,4 @@
-import type { ParsedSheetData, ParsedSheetRow } from '../types/sheet.ts';
+import type { ParsedSheetData, ParsedSheetRow } from '../types/sheet.js';
 import type {
   DailyPlacementMetric,
   ShiftAttendanceSession,
@@ -6,7 +6,7 @@ import type {
   TalentPosition,
   TalentRecord,
   TalentStatus,
-} from '../types/talent.ts';
+} from '../types/talent.js';
 
 const LEGACY_DUMMY_TALENT_IDS = new Set(
   Array.from({ length: 18 }, (_, i) => `aku-ant-${String(i + 1).padStart(3, '0')}`),

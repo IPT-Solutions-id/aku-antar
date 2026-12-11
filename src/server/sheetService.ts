@@ -1,19 +1,20 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type {
   ParsedSheetData,
   SheetCategory,
   SheetTabMeta,
   SheetTabsResponse,
-} from '../types/sheet.ts';
+} from '../types/sheet.js';
 import {
   parseCsvBufferAsSheet,
   parseWorkbookBuffer,
   SPREADSHEET_EDIT_URL,
   SPREADSHEET_EXPORT_XLSX_URL,
   SPREADSHEET_ID,
-} from '../utils/sheetLogic.ts';
+} from '../utils/sheetLogic.js';
 
 interface SheetCacheState {
   tabs: SheetTabMeta[];
@@ -24,6 +25,8 @@ interface SheetCacheState {
 }
 
 const CACHE_TTL_MS = 10 * 60 * 1000;
+const CURRENT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const MODULE_ROOT_DIR = path.resolve(CURRENT_DIR, '..', '..');
 
 const CATEGORY_ORDER: Record<SheetCategory, number> = {
   'Pelamar Regional': 0,
@@ -78,6 +81,7 @@ function loadCachedWorkbook(): SheetCacheState | null {
   const candidates = [
     resolveWorkbookCachePath(),
     path.resolve(process.cwd(), 'data', 'sheets-cache.xlsx'),
+    path.resolve(MODULE_ROOT_DIR, 'data', 'sheets-cache.xlsx'),
   ];
 
   for (const candidate of candidates) {
@@ -104,47 +108,66 @@ function loadCachedWorkbook(): SheetCacheState | null {
 }
 
 function loadFallbackCsvWorkbook(): SheetCacheState | null {
-  const csvPath = path.resolve(
-    process.cwd(),
-    'public',
-    'assets',
-    'aistudio',
-    'ANTER_AJA_OKE_SIP_429b6f2f',
-  );
-  if (!fs.existsSync(csvPath)) {
-    return null;
+  const candidates = [
+    path.resolve(
+      process.cwd(),
+      'public',
+      'assets',
+      'aistudio',
+      'ANTER_AJA_OKE_SIP_429b6f2f',
+    ),
+    path.resolve(
+      MODULE_ROOT_DIR,
+      'public',
+      'assets',
+      'aistudio',
+      'ANTER_AJA_OKE_SIP_429b6f2f',
+    ),
+  ];
+
+  for (const csvPath of candidates) {
+    if (!fs.existsSync(csvPath)) {
+      continue;
+    }
+    try {
+      const csvText = fs.readFileSync(csvPath, 'utf-8');
+      const syncedAt = new Date().toISOString();
+      const parsed = parseCsvBufferAsSheet(
+        'JABODETABEK',
+        csvText,
+        syncedAt,
+        'fallback-csv',
+      );
+      return {
+        tabs: [parsed.meta],
+        sheetsByName: { [parsed.meta.name]: parsed },
+        syncedAt,
+        source: 'fallback-csv',
+        loadedAtMs: Date.now(),
+      };
+    } catch {
+      // Try next candidate
+    }
   }
-  try {
-    const csvText = fs.readFileSync(csvPath, 'utf-8');
-    const syncedAt = new Date().toISOString();
-    const parsed = parseCsvBufferAsSheet(
-      'JABODETABEK',
-      csvText,
-      syncedAt,
-      'fallback-csv',
-    );
-    return {
-      tabs: [parsed.meta],
-      sheetsByName: { [parsed.meta.name]: parsed },
-      syncedAt,
-      source: 'fallback-csv',
-      loadedAtMs: Date.now(),
-    };
-  } catch {
-    return null;
-  }
+  return null;
 }
 
-async function fetchLiveWorkbook(): Promise<SheetCacheState> {
+async function fetchLiveWorkbook(forceRefresh = false): Promise<SheetCacheState> {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
+  const fetchTimeoutMs = isServerless() ? (forceRefresh ? 7500 : 4000) : 15000;
+  const timeout = setTimeout(() => controller.abort(), fetchTimeoutMs);
 
   try {
     const response = await fetch(SPREADSHEET_EXPORT_XLSX_URL, {
       signal: controller.signal,
+      redirect: 'follow',
     });
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
+    }
+    const contentType = response.headers.get('content-type') || '';
+    if (contentType.includes('text/html')) {
+      throw new Error('Google Spreadsheet mengembalikan halaman HTML, bukan file XLSX.');
     }
     const arrayBuffer = await response.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
@@ -186,7 +209,7 @@ export async function getSheetWorkbookState(
 
   inFlightSync = (async () => {
     try {
-      return await fetchLiveWorkbook();
+      return await fetchLiveWorkbook(forceRefresh);
     } catch (liveErr) {
       if (!forceRefresh && memoryCache) {
         return memoryCache;

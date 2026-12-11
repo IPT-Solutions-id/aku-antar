@@ -8,12 +8,11 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { TalentRecord } from '../types/talent';
-import { buildWhatsAppUrl, maskSensitiveNumber } from '../utils/talentLogic';
+import { buildWhatsAppUrl } from '../utils/talentLogic';
 
 interface TalentTableProps {
   talents: TalentRecord[];
   loading: boolean;
-  showFullSensitive: boolean;
   togglingId: string | null;
   onToggleStatus: (talent: TalentRecord) => void;
   onSelectDetail: (talent: TalentRecord) => void;
@@ -25,7 +24,6 @@ interface TalentTableProps {
 export function TalentTable({
   talents,
   loading,
-  showFullSensitive,
   togglingId,
   onToggleStatus,
   onSelectDetail,
@@ -116,9 +114,6 @@ export function TalentTable({
             {talents.map((item) => {
               const isActive = item.status === 'Aktif';
               const isToggling = togglingId === item.id;
-              const displayedNik = showFullSensitive
-                ? item.nik
-                : maskSensitiveNumber(item.nik, 4);
 
               return (
                 <tr
@@ -136,7 +131,7 @@ export function TalentTable({
                       {item.namaLengkap}
                     </button>
                     <div className="mt-0.5 font-mono text-[11px] text-slate-500 tabular-nums">
-                      NIK: {displayedNik}
+                      NIK: {item.nik}
                     </div>
                   </td>
 

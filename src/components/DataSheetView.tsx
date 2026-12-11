@@ -60,7 +60,7 @@ export function DataSheetView({
   const [secondaryFilter, setSecondaryFilter] = useState('Semua');
   const [statusFilter, setStatusFilter] = useState('Semua');
   const [qualityFilter, setQualityFilter] = useState<'Semua' | 'Valid' | 'Perlu Cek'>('Semua');
-  const [showFullSensitive, setShowFullSensitive] = useState(false);
+  const [showFullSensitive, setShowFullSensitive] = useState(true);
   const [showAllColumns, setShowAllColumns] = useState(false);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);
@@ -221,8 +221,10 @@ export function DataSheetView({
       );
     }
 
+    const canMaskCell =
+      col.sensitive && col.kind !== 'nik' && col.kind !== 'phone';
     const displayVal =
-      col.sensitive && !showFullSensitive
+      canMaskCell && !showFullSensitive
         ? maskSheetCellValue(val, col.kind)
         : val;
 
@@ -412,12 +414,12 @@ export function DataSheetView({
                 {showFullSensitive ? (
                   <>
                     <EyeOff className="h-3.5 w-3.5 text-slate-500" />
-                    <span>Samarkan NIK</span>
+                    <span>Samarkan Rekening</span>
                   </>
                 ) : (
                   <>
                     <Eye className="h-3.5 w-3.5 text-slate-500" />
-                    <span>Tampilkan NIK</span>
+                    <span>Tampilkan Rekening</span>
                   </>
                 )}
               </button>

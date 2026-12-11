@@ -67,7 +67,6 @@ export default function App() {
 
   const [filters, setFilters] = useState<TalentFilters>(DEFAULT_FILTERS);
   const [timeframe, setTimeframe] = useState<7 | 14 | 30>(14);
-  const [showFullSensitive, setShowFullSensitive] = useState(true);
 
   const [togglingId, setTogglingId] = useState<string | null>(null);
   const [selectedTalent, setSelectedTalent] = useState<TalentRecord | null>(
@@ -711,10 +710,6 @@ export default function App() {
                     stats={stats}
                     hubOptions={hubOptions}
                     filteredCount={filteredTalents.length}
-                    showFullSensitive={showFullSensitive}
-                    onToggleSensitive={() =>
-                      setShowFullSensitive((prev) => !prev)
-                    }
                     onChangeFilters={setFilters}
                     onResetFilters={() => setFilters(DEFAULT_FILTERS)}
                   />
@@ -722,7 +717,6 @@ export default function App() {
                   <TalentTable
                     talents={filteredTalents}
                     loading={loading}
-                    showFullSensitive={showFullSensitive}
                     togglingId={togglingId}
                     onToggleStatus={handleToggleStatus}
                     onSelectDetail={setSelectedTalent}
