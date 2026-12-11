@@ -457,6 +457,8 @@ export function buildAnterajaVendorPortalUrl(): string {
   return 'https://dw.anteraja.id/vendor';
 }
 
+export const VENDOR_PORTAL_PASSWORD = '3EPDL!02';
+
 export function filterAttendanceSessionsForRecap(
   sessions: ShiftAttendanceSession[],
   filters: AttendanceRecapFilters,

@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import {
   AlertCircle,
+  Check,
+  Copy,
   ExternalLink,
   Globe,
   RefreshCw,
@@ -11,6 +13,7 @@ import {
   buildAnterajaDwPortalUrl,
   buildAnterajaVendorPortalUrl,
   normalizeHubCode,
+  VENDOR_PORTAL_PASSWORD,
 } from '../utils/talentLogic';
 
 interface AnterajaPortalViewProps {
@@ -22,6 +25,17 @@ export function AnterajaPortalView({ mode = 'hub' }: AnterajaPortalViewProps) {
   const [activeHubCode, setActiveHubCode] = useState('STR');
   const [reloadNonce, setReloadNonce] = useState(0);
   const [frameLoaded, setFrameLoaded] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyPassword = async () => {
+    try {
+      await navigator.clipboard.writeText(VENDOR_PORTAL_PASSWORD);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // clipboard blocked — user can select the code text manually
+    }
+  };
 
   const isVendor = mode === 'vendor';
   const portalUrl = isVendor
@@ -157,6 +171,36 @@ export function AnterajaPortalView({ mode = 'hub' }: AnterajaPortalViewProps) {
           </span>
         </div>
       </div>
+
+      {isVendor && (
+        <div className="rounded-md border border-slate-200 bg-white p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div className="min-w-0 space-y-1">
+            <p className="text-xs font-semibold text-slate-700">
+              Login Otomatis Portal Vendor
+            </p>
+            <p className="text-xs text-slate-500">
+              Password — salin & tempel ke form login di frame bawah:
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <code className="rounded border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono text-sm font-semibold text-slate-900 select-all">
+              {VENDOR_PORTAL_PASSWORD}
+            </code>
+            <button
+              type="button"
+              onClick={handleCopyPassword}
+              className="inline-flex items-center gap-1.5 rounded bg-[#6E2B8B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#5B2174] whitespace-nowrap"
+            >
+              {copied ? (
+                <Check className="h-3.5 w-3.5" />
+              ) : (
+                <Copy className="h-3.5 w-3.5" />
+              )}
+              <span>{copied ? 'Tersalin' : 'Salin'}</span>
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Embedded Portal Frame */}
       <div className="relative rounded-md border border-slate-200 bg-white overflow-hidden">
