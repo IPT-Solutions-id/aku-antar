@@ -2,11 +2,6 @@ import express from 'express';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {
-  BASE_DAILY_PLACEMENT_METRICS,
-  INITIAL_ATTENDANCE_SESSIONS,
-  INITIAL_TALENTS,
-} from '../data/seedData.ts';
 import type {
   DailyPlacementMetric,
   ShiftAttendanceFormInput,
@@ -16,11 +11,19 @@ import type {
   TalentRecord,
 } from '../types/talent.ts';
 import {
+  extractAttendanceSessionsFromSheetApril,
+  extractDailyMetricsFromSheet9,
+  extractTalentsFromWorkbook,
+  isLegacyDummySessionId,
+  isLegacyDummyTalentId,
+} from '../utils/sheetDashboardSync.ts';
+import {
   validateSessionAttendanceConflicts,
   validateTalentInput,
 } from '../utils/talentLogic.ts';
 import {
   getSheetTabsPayload,
+  getSheetWorkbookState,
   getSingleSheetPayload,
 } from './sheetService.ts';
 
@@ -28,6 +31,8 @@ export interface PersistedDatabase {
   talents: TalentRecord[];
   dailyMetrics: DailyPlacementMetric[];
   attendanceSessions: ShiftAttendanceSession[];
+  deletedTalentIds?: string[];
+  deletedSessionIds?: string[];
 }
 
 export function isServerlessRuntime(
@@ -62,25 +67,38 @@ export function resolveDatabasePaths(
 
 let memoryFallbackDb: PersistedDatabase | null = null;
 
-function createSeedDatabase(): PersistedDatabase {
+function createEmptyDatabase(): PersistedDatabase {
   return {
-    talents: [...INITIAL_TALENTS],
-    dailyMetrics: [...BASE_DAILY_PLACEMENT_METRICS],
-    attendanceSessions: [...INITIAL_ATTENDANCE_SESSIONS],
+    talents: [],
+    dailyMetrics: [],
+    attendanceSessions: [],
+    deletedTalentIds: [],
+    deletedSessionIds: [],
   };
 }
 
 function normalizeParsedDatabase(
   parsed: Partial<PersistedDatabase>,
 ): PersistedDatabase {
+  const cleanTalents = Array.isArray(parsed.talents)
+    ? parsed.talents.filter((item) => item && !isLegacyDummyTalentId(item.id))
+    : [];
+  const cleanSessions = Array.isArray(parsed.attendanceSessions)
+    ? parsed.attendanceSessions.filter(
+        (item) => item && !isLegacyDummySessionId(item.id),
+      )
+    : [];
+
   return {
-    talents: Array.isArray(parsed.talents) ? parsed.talents : [...INITIAL_TALENTS],
-    dailyMetrics: Array.isArray(parsed.dailyMetrics)
-      ? parsed.dailyMetrics
-      : [...BASE_DAILY_PLACEMENT_METRICS],
-    attendanceSessions: Array.isArray(parsed.attendanceSessions)
-      ? parsed.attendanceSessions
-      : [...INITIAL_ATTENDANCE_SESSIONS],
+    talents: cleanTalents,
+    dailyMetrics: [],
+    attendanceSessions: cleanSessions,
+    deletedTalentIds: Array.isArray(parsed.deletedTalentIds)
+      ? parsed.deletedTalentIds
+      : [],
+    deletedSessionIds: Array.isArray(parsed.deletedSessionIds)
+      ? parsed.deletedSessionIds
+      : [],
   };
 }
 
@@ -97,11 +115,11 @@ function ensureDatabase(): PersistedDatabase {
       memoryFallbackDb = parsed;
       return parsed;
     } catch {
-      // Fall through to seed/fallback
+      // Fall through to fallback
     }
   }
 
-  let initialDb = createSeedDatabase();
+  let initialDb = createEmptyDatabase();
   if (seedFallbackPath !== primaryPath && fs.existsSync(seedFallbackPath)) {
     try {
       const rawSeed = fs.readFileSync(seedFallbackPath, 'utf-8');
@@ -109,7 +127,7 @@ function ensureDatabase(): PersistedDatabase {
         JSON.parse(rawSeed) as Partial<PersistedDatabase>,
       );
     } catch {
-      initialDb = createSeedDatabase();
+      initialDb = createEmptyDatabase();
     }
   }
 
@@ -119,7 +137,7 @@ function ensureDatabase(): PersistedDatabase {
     }
     fs.writeFileSync(primaryPath, JSON.stringify(initialDb, null, 2), 'utf-8');
   } catch {
-    // Keep memoryFallbackDb if disk is completely non-writable
+    // Keep memoryFallbackDb if disk is non-writable
   }
 
   memoryFallbackDb = initialDb;
@@ -137,8 +155,63 @@ function saveDatabase(db: PersistedDatabase): void {
     }
     fs.writeFileSync(primaryPath, JSON.stringify(db, null, 2), 'utf-8');
   } catch {
-    // Graceful fallback in memory if environment blocks disk writes
+    // Graceful fallback in memory if disk writes are blocked
   }
+}
+
+async function getWorkbookDerivedPayload() {
+  try {
+    const state = await getSheetWorkbookState(false);
+    const talents = extractTalentsFromWorkbook(state.sheetsByName);
+    const dailyMetrics = extractDailyMetricsFromSheet9(state.sheetsByName);
+    const attendanceSessions = extractAttendanceSessionsFromSheetApril(
+      state.sheetsByName,
+      talents,
+    );
+    return { talents, dailyMetrics, attendanceSessions };
+  } catch {
+    return {
+      talents: [] as TalentRecord[],
+      dailyMetrics: [] as DailyPlacementMetric[],
+      attendanceSessions: [] as ShiftAttendanceSession[],
+    };
+  }
+}
+
+function mergeTalentsWithDb(
+  syncedTalents: TalentRecord[],
+  db: PersistedDatabase,
+): TalentRecord[] {
+  const deletedSet = new Set(db.deletedTalentIds ?? []);
+  const syncedIdSet = new Set(syncedTalents.map((t) => t.id));
+  const overrideById = new Map(db.talents.map((t) => [t.id, t]));
+
+  const customAdditions = db.talents.filter((t) => !syncedIdSet.has(t.id));
+  const mergedSynced = syncedTalents
+    .filter((t) => !deletedSet.has(t.id))
+    .map((t) => overrideById.get(t.id) ?? t);
+
+  return [...customAdditions, ...mergedSynced];
+}
+
+function mergeSessionsWithDb(
+  syncedSessions: ShiftAttendanceSession[],
+  db: PersistedDatabase,
+): ShiftAttendanceSession[] {
+  const deletedSet = new Set(db.deletedSessionIds ?? []);
+  const syncedIdSet = new Set(syncedSessions.map((s) => s.id));
+  const overrideById = new Map(
+    db.attendanceSessions.map((s) => [s.id, s]),
+  );
+
+  const customAdditions = db.attendanceSessions.filter(
+    (s) => !syncedIdSet.has(s.id),
+  );
+  const mergedSynced = syncedSessions
+    .filter((s) => !deletedSet.has(s.id))
+    .map((s) => overrideById.get(s.id) ?? s);
+
+  return [...customAdditions, ...mergedSynced];
 }
 
 export function createApiApp() {
@@ -155,15 +228,20 @@ export function createApiApp() {
     });
   });
 
-  app.get('/api/talents', (_req, res) => {
-    const db = memoryFallbackDb && isServerlessRuntime() ? memoryFallbackDb : ensureDatabase();
+  app.get('/api/talents', async (_req, res) => {
+    const db =
+      memoryFallbackDb && isServerlessRuntime()
+        ? memoryFallbackDb
+        : ensureDatabase();
+    const derived = await getWorkbookDerivedPayload();
+    const talents = mergeTalentsWithDb(derived.talents, db);
     res.json({
-      talents: db.talents,
-      dailyMetrics: db.dailyMetrics,
+      talents,
+      dailyMetrics: derived.dailyMetrics,
     });
   });
 
-  app.post('/api/talents', (req, res) => {
+  app.post('/api/talents', async (req, res) => {
     const payload = req.body as TalentFormInput;
     const validation = validateTalentInput(payload);
     if (!validation.valid) {
@@ -175,8 +253,10 @@ export function createApiApp() {
     }
 
     const db = ensureDatabase();
+    const derived = await getWorkbookDerivedPayload();
+    const mergedTalents = mergeTalentsWithDb(derived.talents, db);
     const cleanNik = payload.nik.replace(/\s+/g, '');
-    if (db.talents.some((item) => item.nik === cleanNik)) {
+    if (mergedTalents.some((item) => item.nik === cleanNik)) {
       res.status(409).json({
         message: 'NIK sudah terdaftar pada database talent pool.',
         errors: { nik: 'NIK ini sudah terdaftar dalam sistem.' },
@@ -185,7 +265,8 @@ export function createApiApp() {
     }
 
     const latestMetricDate =
-      db.dailyMetrics[db.dailyMetrics.length - 1]?.date ?? '2026-11-12';
+      derived.dailyMetrics[derived.dailyMetrics.length - 1]?.date ??
+      new Date().toISOString().slice(0, 10);
 
     const newRecord: TalentRecord = {
       id: `aku-ant-${Date.now()}`,
@@ -208,18 +289,41 @@ export function createApiApp() {
     res.status(201).json(newRecord);
   });
 
-  app.patch('/api/talents/:id', (req, res) => {
+  app.patch('/api/talents/:id', async (req, res) => {
     const { id } = req.params;
     const db = ensureDatabase();
-    const index = db.talents.findIndex((item) => item.id === id);
+    const derived = await getWorkbookDerivedPayload();
+    const mergedTalents = mergeTalentsWithDb(derived.talents, db);
+    const existing = mergedTalents.find((item) => item.id === id);
 
-    if (index === -1) {
+    if (!existing) {
       res.status(404).json({ message: 'Data talent tidak ditemukan.' });
       return;
     }
 
-    const existing = db.talents[index];
     const body = req.body as Partial<TalentFormInput>;
+    const patchKeys = Object.keys(body);
+    const isStatusOnlyPatch =
+      patchKeys.length > 0 &&
+      patchKeys.every((key) => key === 'status') &&
+      (body.status === 'Aktif' || body.status === 'Non-Aktif');
+
+    if (isStatusOnlyPatch) {
+      const updatedRecord: TalentRecord = {
+        ...existing,
+        status: body.status!,
+        updatedAt: new Date().toISOString(),
+      };
+      const dbIndex = db.talents.findIndex((item) => item.id === id);
+      if (dbIndex === -1) {
+        db.talents = [updatedRecord, ...db.talents];
+      } else {
+        db.talents[dbIndex] = updatedRecord;
+      }
+      saveDatabase(db);
+      res.json(updatedRecord);
+      return;
+    }
 
     const merged: TalentFormInput = {
       namaLengkap: body.namaLengkap ?? existing.namaLengkap,
@@ -245,7 +349,7 @@ export function createApiApp() {
     }
 
     const cleanNik = merged.nik.replace(/\s+/g, '');
-    if (db.talents.some((item) => item.id !== id && item.nik === cleanNik)) {
+    if (mergedTalents.some((item) => item.id !== id && item.nik === cleanNik)) {
       res.status(409).json({
         message: 'NIK sudah digunakan oleh talent lain.',
         errors: { nik: 'NIK ini sudah terdaftar pada talent lain.' },
@@ -269,29 +373,46 @@ export function createApiApp() {
       updatedAt: new Date().toISOString(),
     };
 
-    db.talents[index] = updatedRecord;
+    const dbIndex = db.talents.findIndex((item) => item.id === id);
+    if (dbIndex === -1) {
+      db.talents = [updatedRecord, ...db.talents];
+    } else {
+      db.talents[dbIndex] = updatedRecord;
+    }
     saveDatabase(db);
     res.json(updatedRecord);
   });
 
-  app.delete('/api/talents/:id', (req, res) => {
+  app.delete('/api/talents/:id', async (req, res) => {
     const { id } = req.params;
     const db = ensureDatabase();
-    const exists = db.talents.some((item) => item.id === id);
+    const derived = await getWorkbookDerivedPayload();
+    const inDb = db.talents.some((item) => item.id === id);
+    const inSynced = derived.talents.some((item) => item.id === id);
 
-    if (!exists) {
+    if (!inDb && !inSynced) {
       res.status(404).json({ message: 'Data talent tidak ditemukan.' });
       return;
     }
 
     db.talents = db.talents.filter((item) => item.id !== id);
+    if (inSynced) {
+      const deleted = new Set(db.deletedTalentIds ?? []);
+      deleted.add(id);
+      db.deletedTalentIds = Array.from(deleted);
+    }
     saveDatabase(db);
     res.json({ deleted: true, id });
   });
 
-  app.get('/api/attendance', (_req, res) => {
-    const db = memoryFallbackDb && isServerlessRuntime() ? memoryFallbackDb : ensureDatabase();
-    res.json({ sessions: db.attendanceSessions });
+  app.get('/api/attendance', async (_req, res) => {
+    const db =
+      memoryFallbackDb && isServerlessRuntime()
+        ? memoryFallbackDb
+        : ensureDatabase();
+    const derived = await getWorkbookDerivedPayload();
+    const sessions = mergeSessionsWithDb(derived.attendanceSessions, db);
+    res.json({ sessions });
   });
 
   app.post('/api/attendance', (req, res) => {
@@ -338,17 +459,18 @@ export function createApiApp() {
     res.status(201).json(newSession);
   });
 
-  app.patch('/api/attendance/:id', (req, res) => {
+  app.patch('/api/attendance/:id', async (req, res) => {
     const { id } = req.params;
     const db = ensureDatabase();
-    const index = db.attendanceSessions.findIndex((item) => item.id === id);
+    const derived = await getWorkbookDerivedPayload();
+    const mergedSessions = mergeSessionsWithDb(derived.attendanceSessions, db);
+    const existing = mergedSessions.find((item) => item.id === id);
 
-    if (index === -1) {
+    if (!existing) {
       res.status(404).json({ message: 'Sesi absensi tidak ditemukan.' });
       return;
     }
 
-    const existing = db.attendanceSessions[index];
     const body = req.body as Partial<ShiftAttendanceSession>;
 
     const nextRequestMp =
@@ -377,7 +499,7 @@ export function createApiApp() {
     };
 
     const conflictCheck = validateSessionAttendanceConflicts(
-      db.attendanceSessions,
+      mergedSessions,
       updated,
     );
     if (!conflictCheck.valid) {
@@ -389,17 +511,24 @@ export function createApiApp() {
       return;
     }
 
-    db.attendanceSessions[index] = updated;
+    const dbIndex = db.attendanceSessions.findIndex((item) => item.id === id);
+    if (dbIndex === -1) {
+      db.attendanceSessions = [updated, ...db.attendanceSessions];
+    } else {
+      db.attendanceSessions[dbIndex] = updated;
+    }
     saveDatabase(db);
     res.json(updated);
   });
 
-  app.delete('/api/attendance/:id', (req, res) => {
+  app.delete('/api/attendance/:id', async (req, res) => {
     const { id } = req.params;
     const db = ensureDatabase();
-    const exists = db.attendanceSessions.some((item) => item.id === id);
+    const derived = await getWorkbookDerivedPayload();
+    const inDb = db.attendanceSessions.some((item) => item.id === id);
+    const inSynced = derived.attendanceSessions.some((item) => item.id === id);
 
-    if (!exists) {
+    if (!inDb && !inSynced) {
       res.status(404).json({ message: 'Sesi absensi tidak ditemukan.' });
       return;
     }
@@ -407,6 +536,11 @@ export function createApiApp() {
     db.attendanceSessions = db.attendanceSessions.filter(
       (item) => item.id !== id,
     );
+    if (inSynced) {
+      const deleted = new Set(db.deletedSessionIds ?? []);
+      deleted.add(id);
+      db.deletedSessionIds = Array.from(deleted);
+    }
     saveDatabase(db);
     res.json({ deleted: true, id });
   });

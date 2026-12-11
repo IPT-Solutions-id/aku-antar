@@ -3,6 +3,7 @@ import type { TalentStats } from '../types/talent';
 
 interface KpiSummaryStripProps {
   stats: TalentStats;
+  loading?: boolean;
   activeStatusFilter: 'Semua' | 'Aktif' | 'Non-Aktif';
   onQuickFilterStatus: (status: 'Semua' | 'Aktif' | 'Non-Aktif') => void;
   onQuickFilterPosisi: (posisi: 'Semua' | 'Kurir' | 'DW') => void;
@@ -10,6 +11,7 @@ interface KpiSummaryStripProps {
 
 export function KpiSummaryStrip({
   stats,
+  loading = false,
   activeStatusFilter,
   onQuickFilterStatus,
   onQuickFilterPosisi,
@@ -37,9 +39,11 @@ export function KpiSummaryStrip({
         <div className="mt-2 flex items-baseline justify-between gap-2">
           <span
             data-testid="kpi-total-pool"
-            className="text-2xl font-bold tracking-tight text-slate-900 font-mono tabular-nums"
+            className={`text-2xl font-bold tracking-tight text-slate-900 font-mono tabular-nums ${
+              loading && stats.totalPool === 0 ? 'animate-pulse text-slate-400' : ''
+            }`}
           >
-            {stats.totalPool}
+            {loading && stats.totalPool === 0 ? '—' : stats.totalPool}
           </span>
           <span className="text-xs text-slate-500">Personel Terdaftar</span>
         </div>
@@ -65,9 +69,11 @@ export function KpiSummaryStrip({
         <div className="mt-2 flex items-baseline justify-between gap-2">
           <span
             data-testid="kpi-total-dw"
-            className="text-2xl font-bold tracking-tight text-slate-900 font-mono tabular-nums"
+            className={`text-2xl font-bold tracking-tight text-slate-900 font-mono tabular-nums ${
+              loading && stats.totalPool === 0 ? 'animate-pulse text-slate-400' : ''
+            }`}
           >
-            {stats.totalDw}
+            {loading && stats.totalPool === 0 ? '—' : stats.totalDw}
           </span>
           <span className="text-xs text-slate-500">Daily Worker</span>
         </div>
@@ -95,9 +101,11 @@ export function KpiSummaryStrip({
         <div className="mt-2 flex items-baseline justify-between gap-2">
           <span
             data-testid="kpi-total-kurir"
-            className="text-2xl font-bold tracking-tight text-slate-900 font-mono tabular-nums"
+            className={`text-2xl font-bold tracking-tight text-slate-900 font-mono tabular-nums ${
+              loading && stats.totalPool === 0 ? 'animate-pulse text-slate-400' : ''
+            }`}
           >
-            {stats.totalKurir}
+            {loading && stats.totalPool === 0 ? '—' : stats.totalKurir}
           </span>
           <span className="text-xs text-slate-500">Kurir ANTARAJA</span>
         </div>
@@ -128,9 +136,11 @@ export function KpiSummaryStrip({
           <div>
             <span
               data-testid="kpi-active-count"
-              className="text-2xl font-bold tracking-tight text-emerald-700 font-mono tabular-nums"
+              className={`text-2xl font-bold tracking-tight text-emerald-700 font-mono tabular-nums ${
+                loading && stats.totalPool === 0 ? 'animate-pulse text-slate-400' : ''
+              }`}
             >
-              {stats.activeTotal}
+              {loading && stats.totalPool === 0 ? '—' : stats.activeTotal}
             </span>
             <span className="ml-1 text-xs font-medium text-slate-600">
               Aktif
@@ -140,9 +150,11 @@ export function KpiSummaryStrip({
           <div>
             <span
               data-testid="kpi-inactive-count"
-              className="text-lg font-semibold tracking-tight text-slate-500 font-mono tabular-nums"
+              className={`text-lg font-semibold tracking-tight text-slate-500 font-mono tabular-nums ${
+                loading && stats.totalPool === 0 ? 'animate-pulse text-slate-400' : ''
+              }`}
             >
-              {stats.inactiveTotal}
+              {loading && stats.totalPool === 0 ? '—' : stats.inactiveTotal}
             </span>
             <span className="ml-1 text-xs text-slate-500">Non-Aktif</span>
           </div>

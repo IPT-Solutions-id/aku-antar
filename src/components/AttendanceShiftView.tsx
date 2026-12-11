@@ -115,8 +115,11 @@ export function AttendanceShiftView({
     for (const s of positionSessions) {
       if (s.penempatan) set.add(s.penempatan);
     }
+    for (const t of talents) {
+      if (t.penempatan) set.add(t.penempatan);
+    }
     return Array.from(set).sort((a, b) => a.localeCompare(b, 'id'));
-  }, [positionSessions]);
+  }, [positionSessions, talents]);
 
   const positionTalents = useMemo(() => {
     return talents

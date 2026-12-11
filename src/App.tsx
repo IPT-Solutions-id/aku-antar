@@ -26,12 +26,7 @@ import type {
   SheetTabMeta,
   SheetTabsResponse,
 } from './types/sheet';
-import {
-  BASE_DAILY_PLACEMENT_METRICS,
-  INITIAL_ATTENDANCE_SESSIONS,
-  INITIAL_TALENTS,
-  SEED_TALENT_IDS,
-} from './data/seedData';
+import { SEED_TALENT_IDS } from './data/seedData';
 import type {
   DailyPlacementMetric,
   ShiftAttendanceFormInput,
@@ -61,9 +56,7 @@ export default function App() {
   const [attendanceSessions, setAttendanceSessions] = useState<
     ShiftAttendanceSession[]
   >([]);
-  const [baseMetrics, setBaseMetrics] = useState<DailyPlacementMetric[]>(
-    BASE_DAILY_PLACEMENT_METRICS,
-  );
+  const [baseMetrics, setBaseMetrics] = useState<DailyPlacementMetric[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [bannerMessage, setBannerMessage] = useState<string | null>(null);
@@ -116,9 +109,7 @@ export default function App() {
         dailyMetrics?: DailyPlacementMetric[];
       };
       setTalents(talentData.talents);
-      if (talentData.dailyMetrics && talentData.dailyMetrics.length > 0) {
-        setBaseMetrics(talentData.dailyMetrics);
-      }
+      setBaseMetrics(talentData.dailyMetrics ?? []);
 
       if (attRes.ok) {
         const attData = (await attRes.json()) as {
@@ -126,13 +117,14 @@ export default function App() {
         };
         setAttendanceSessions(attData.sessions);
       } else {
-        setAttendanceSessions(INITIAL_ATTENDANCE_SESSIONS);
+        setAttendanceSessions([]);
       }
     } catch {
-      setTalents(INITIAL_TALENTS);
-      setAttendanceSessions(INITIAL_ATTENDANCE_SESSIONS);
+      setTalents([]);
+      setBaseMetrics([]);
+      setAttendanceSessions([]);
       setLoadError(
-        'Koneksi server terganggu; menampilkan salinan data operasional terakhir.',
+        'Koneksi server terganggu; gagal memuat data operasional dari spreadsheet.',
       );
     } finally {
       setLoading(false);
@@ -540,8 +532,9 @@ export default function App() {
       if (nextTarget) {
         await fetchSingleSheet(nextTarget, true);
       }
+      await fetchDashboardData();
       showToastBanner(
-        `Berhasil menyinkronkan ${body.tabs.length} tab dari Google Sheet.`,
+        `Berhasil menyinkronkan ${body.tabs.length} tab & memperbarui Dashboard dari Google Sheet.`,
       );
     } catch (err) {
       setSheetError(
@@ -695,6 +688,7 @@ export default function App() {
               <>
                 <KpiSummaryStrip
                   stats={stats}
+                  loading={loading}
                   activeStatusFilter={filters.status}
                   onQuickFilterStatus={(status) =>
                     setFilters((prev) => ({ ...prev, status }))
@@ -707,6 +701,7 @@ export default function App() {
                 <PlacementTrendChart
                   metrics={chartMetrics}
                   timeframe={timeframe}
+                  loading={loading}
                   onChangeTimeframe={setTimeframe}
                 />
 
@@ -847,6 +842,7 @@ export default function App() {
       <TalentFormModal
         isOpen={formModalOpen}
         editingTalent={editingTalent}
+        hubOptions={hubOptions}
         onClose={() => {
           setFormModalOpen(false);
           setEditingTalent(null);

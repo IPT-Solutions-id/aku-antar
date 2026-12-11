@@ -7,6 +7,7 @@ import { validateTalentInput } from '../utils/talentLogic';
 interface TalentFormModalProps {
   isOpen: boolean;
   editingTalent: TalentRecord | null;
+  hubOptions?: string[];
   onClose: () => void;
   onSubmit: (
     payload: TalentFormInput,
@@ -14,7 +15,9 @@ interface TalentFormModalProps {
   ) => Promise<{ ok: boolean; errors?: Partial<Record<keyof TalentFormInput, string>>; message?: string }>;
 }
 
-const emptyForm: TalentFormInput = {
+const getTodayIso = () => new Date().toISOString().slice(0, 10);
+
+const createEmptyForm = (defaultHub: string): TalentFormInput => ({
   namaLengkap: '',
   nik: '',
   noHp: '',
@@ -23,18 +26,24 @@ const emptyForm: TalentFormInput = {
   namaPenerima: '',
   jenisBank: 'BCA',
   posisi: 'Kurir',
-  penempatan: ANTARAJA_HUBS[0],
+  penempatan: defaultHub,
   status: 'Aktif',
-  tanggalPenempatan: '2026-11-12',
-};
+  tanggalPenempatan: getTodayIso(),
+});
 
 export function TalentFormModal({
   isOpen,
   editingTalent,
+  hubOptions,
   onClose,
   onSubmit,
 }: TalentFormModalProps) {
-  const [form, setForm] = useState<TalentFormInput>(emptyForm);
+  const mergedHubs = Array.from(
+    new Set([...(hubOptions ?? []), ...ANTARAJA_HUBS]),
+  ).filter(Boolean);
+  const [form, setForm] = useState<TalentFormInput>(() =>
+    createEmptyForm(mergedHubs[0] || ''),
+  );
   const [sameAsApplicant, setSameAsApplicant] = useState(true);
   const [errors, setErrors] = useState<
     Partial<Record<keyof TalentFormInput, string>>
@@ -47,14 +56,18 @@ export function TalentFormModal({
     setErrors({});
     setServerError(null);
     if (editingTalent) {
+      const stripDash = (v: string) => (v === '-' ? '' : v);
       setForm({
         namaLengkap: editingTalent.namaLengkap,
-        nik: editingTalent.nik,
-        noHp: editingTalent.noHp,
-        alamatDomisili: editingTalent.alamatDomisili,
-        noRekening: editingTalent.noRekening,
+        nik: stripDash(editingTalent.nik),
+        noHp: stripDash(editingTalent.noHp),
+        alamatDomisili: stripDash(editingTalent.alamatDomisili),
+        noRekening: stripDash(editingTalent.noRekening),
         namaPenerima: editingTalent.namaPenerima,
-        jenisBank: editingTalent.jenisBank,
+        jenisBank:
+          editingTalent.jenisBank === 'Belum Diisi'
+            ? 'BCA'
+            : editingTalent.jenisBank,
         posisi: editingTalent.posisi,
         penempatan: editingTalent.penempatan,
         status: editingTalent.status,
@@ -64,7 +77,7 @@ export function TalentFormModal({
         editingTalent.namaPenerima.trim() === editingTalent.namaLengkap.trim(),
       );
     } else {
-      setForm(emptyForm);
+      setForm(createEmptyForm(mergedHubs[0] || ''));
       setSameAsApplicant(true);
     }
   }, [isOpen, editingTalent]);
@@ -192,7 +205,7 @@ export function TalentFormModal({
                   type="text"
                   value={form.namaLengkap}
                   onChange={(e) => updateField('namaLengkap', e.target.value)}
-                  placeholder="Contoh: Ahmad Fauzi Hidayat"
+                  placeholder="Nama lengkap sesuai KTP"
                   className="w-full rounded border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-[#6E2B8B] focus:outline-none"
                 />
                 {errors.namaLengkap && (
@@ -257,7 +270,7 @@ export function TalentFormModal({
                 <input
                   id="field-tanggal"
                   type="date"
-                  value={form.tanggalPenempatan || '2026-11-12'}
+                  value={form.tanggalPenempatan || getTodayIso()}
                   onChange={(e) =>
                     updateField('tanggalPenempatan', e.target.value)
                   }
@@ -433,7 +446,7 @@ export function TalentFormModal({
                   className="w-full rounded border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-[#6E2B8B] focus:outline-none"
                 />
                 <datalist id="antaraja-hub-list">
-                  {ANTARAJA_HUBS.map((hub) => (
+                  {mergedHubs.map((hub) => (
                     <option key={hub} value={hub} />
                   ))}
                 </datalist>

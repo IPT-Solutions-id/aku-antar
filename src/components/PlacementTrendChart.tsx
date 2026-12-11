@@ -4,12 +4,14 @@ import type { DailyPlacementMetric } from '../types/talent';
 interface PlacementTrendChartProps {
   metrics: DailyPlacementMetric[];
   timeframe: 7 | 14 | 30;
+  loading?: boolean;
   onChangeTimeframe: (days: 7 | 14 | 30) => void;
 }
 
 export function PlacementTrendChart({
   metrics,
   timeframe,
+  loading = false,
   onChangeTimeframe,
 }: PlacementTrendChartProps) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -159,7 +161,7 @@ export function PlacementTrendChart({
       </div>
 
       {/* Selected / Hovered Day Readout Strip */}
-      {activeMetric && (
+      {activeMetric ? (
         <div
           data-testid="chart-active-readout"
           className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded bg-slate-50 border border-slate-200 px-3 py-2 text-xs"
@@ -195,9 +197,34 @@ export function PlacementTrendChart({
             </span>
           </div>
         </div>
+      ) : loading ? (
+        <div
+          data-testid="chart-loading-state"
+          className="mt-4 h-56 rounded border border-slate-100 bg-slate-50/70 p-4 flex flex-col justify-end gap-3"
+        >
+          <div className="h-4 w-56 rounded bg-slate-200/80 animate-pulse" />
+          <div className="grid grid-cols-12 items-end gap-2 h-36">
+            {[45, 65, 50, 80, 70, 90, 60, 75, 85, 55, 70, 95].map((pct, i) => (
+              <div
+                key={i}
+                className="rounded-t bg-slate-200 animate-pulse"
+                style={{ height: `${pct}%` }}
+              />
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div
+          data-testid="chart-empty-state"
+          className="mt-4 rounded border border-slate-200 bg-slate-50 px-4 py-8 text-center text-xs text-slate-500"
+        >
+          Belum ada data metrik penempatan harian dari spreadsheet. Klik Sync
+          Sheet untuk menarik pembaruan data.
+        </div>
       )}
 
       {/* SVG Grouped Bar Chart + Continuous Target & Total Lines */}
+      {metrics.length > 0 && (
       <div className="mt-4 w-full overflow-x-auto">
         <div className="min-w-[620px]">
           <svg
@@ -384,6 +411,7 @@ export function PlacementTrendChart({
           </svg>
         </div>
       </div>
+      )}
     </section>
   );
 }

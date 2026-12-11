@@ -187,10 +187,10 @@ export function computeDailyPlacementTrend(
 ): DailyPlacementMetric[] {
   const sliced = baseMetrics.slice(-days);
 
-  // Count non-seed (newly added or live) active placements by date
+  // Count non-seed/non-sheet (newly added by user) active placements by date
   const addedByDate = new Map<string, { kurir: number; dw: number }>();
   for (const t of talents) {
-    if (!seedIds.has(t.id) && t.status === 'Aktif') {
+    if (!seedIds.has(t.id) && !t.id.startsWith('sheet-') && t.status === 'Aktif') {
       const entry = addedByDate.get(t.tanggalPenempatan) ?? { kurir: 0, dw: 0 };
       if (t.posisi === 'Kurir') {
         entry.kurir += 1;

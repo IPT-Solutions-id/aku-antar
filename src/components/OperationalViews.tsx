@@ -184,9 +184,15 @@ export function BankVerificationView({
             </thead>
             <tbody className="divide-y divide-slate-100 text-xs">
               {talents.map((t) => {
+                const hasAccount =
+                  Boolean(t.noRekening) &&
+                  t.noRekening !== '-' &&
+                  Boolean(t.jenisBank) &&
+                  t.jenisBank !== 'Belum Diisi';
                 const isSameName =
+                  hasAccount &&
                   t.namaLengkap.trim().toLowerCase() ===
-                  t.namaPenerima.trim().toLowerCase();
+                    t.namaPenerima.trim().toLowerCase();
                 return (
                   <tr key={t.id} className="hover:bg-slate-50">
                     <td className="py-2.5 px-3 font-medium text-slate-900">
@@ -203,7 +209,12 @@ export function BankVerificationView({
                       {t.namaPenerima}
                     </td>
                     <td className="py-2.5 px-3 whitespace-nowrap">
-                      {isSameName ? (
+                      {!hasAccount ? (
+                        <span className="inline-flex items-center gap-1 text-slate-500 font-medium">
+                          <AlertTriangle className="h-3.5 w-3.5 text-slate-400" />
+                          <span>Rekening Belum Diisi</span>
+                        </span>
+                      ) : isSameName ? (
                         <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
                           <CheckCircle2 className="h-3.5 w-3.5" />
                           <span>Sesuai KTP</span>
