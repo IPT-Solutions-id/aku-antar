@@ -9,6 +9,7 @@ import {
 import { AnterajaPortalView } from './components/AnterajaPortalView';
 import { AttendanceRecapView } from './components/AttendanceRecapView';
 import { AttendanceShiftView } from './components/AttendanceShiftView';
+import { DataSheetView } from './components/DataSheetView';
 import { KpiSummaryStrip } from './components/KpiSummaryStrip';
 import {
   BankVerificationView,
@@ -20,6 +21,11 @@ import { TalentDetailDrawer } from './components/TalentDetailDrawer';
 import { TalentFilterBar } from './components/TalentFilterBar';
 import { TalentFormModal } from './components/TalentFormModal';
 import { TalentTable } from './components/TalentTable';
+import type {
+  ParsedSheetData,
+  SheetTabMeta,
+  SheetTabsResponse,
+} from './types/sheet';
 import {
   BASE_DAILY_PLACEMENT_METRICS,
   INITIAL_ATTENDANCE_SESSIONS,
@@ -77,6 +83,19 @@ export default function App() {
   const [formModalOpen, setFormModalOpen] = useState(false);
   const [editingTalent, setEditingTalent] = useState<TalentRecord | null>(null);
 
+  const [sheetTabs, setSheetTabs] = useState<SheetTabMeta[]>([]);
+  const [spreadsheetUrl, setSpreadsheetUrl] = useState(
+    'https://docs.google.com/spreadsheets/d/1cU12XOXJWwZDhB595_M3pqmPMh0O3006WwmeOU6fNxE/edit?usp=drivesdk',
+  );
+  const [activeSheetName, setActiveSheetName] = useState<string | null>(null);
+  const [sheetTabsLoading, setSheetTabsLoading] = useState(true);
+  const [activeSheetData, setActiveSheetData] =
+    useState<ParsedSheetData | null>(null);
+  const [sheetDataLoading, setSheetDataLoading] = useState(false);
+  const [sheetSyncing, setSheetSyncing] = useState(false);
+  const [sheetError, setSheetError] = useState<string | null>(null);
+
+  const sheetCacheRef = useRef<Map<string, ParsedSheetData>>(new Map());
   const tableSectionRef = useRef<HTMLDivElement>(null);
 
   const fetchDashboardData = useCallback(async () => {
@@ -120,9 +139,76 @@ export default function App() {
     }
   }, []);
 
+  const fetchSheetTabs = useCallback(async () => {
+    setSheetTabsLoading(true);
+    try {
+      const response = await fetch('/api/sheets/tabs');
+      if (!response.ok) {
+        throw new Error('Gagal memuat daftar tab Google Sheet.');
+      }
+      const payload = (await response.json()) as SheetTabsResponse;
+      setSheetTabs(payload.tabs);
+      if (payload.spreadsheetUrl) {
+        setSpreadsheetUrl(payload.spreadsheetUrl);
+      }
+      setActiveSheetName((prev) => prev || payload.tabs[0]?.name || null);
+    } catch (err) {
+      setSheetError(
+        err instanceof Error
+          ? err.message
+          : 'Gagal memuat daftar tab Google Sheet.',
+      );
+    } finally {
+      setSheetTabsLoading(false);
+    }
+  }, []);
+
+  const fetchSingleSheet = useCallback(
+    async (sheetName: string, bypassCache = false) => {
+      if (!bypassCache) {
+        const cached = sheetCacheRef.current.get(sheetName);
+        if (cached) {
+          setActiveSheetData(cached);
+          setSheetError(null);
+          return;
+        }
+      }
+
+      setSheetDataLoading(true);
+      setSheetError(null);
+      try {
+        const response = await fetch(
+          `/api/sheets/tab?name=${encodeURIComponent(sheetName)}`,
+        );
+        const body = (await response.json()) as ParsedSheetData & {
+          message?: string;
+        };
+        if (!response.ok) {
+          throw new Error(body.message || 'Gagal memuat data sheet.');
+        }
+        sheetCacheRef.current.set(sheetName, body);
+        setActiveSheetData(body);
+      } catch (err) {
+        setSheetError(
+          err instanceof Error ? err.message : 'Gagal memuat data sheet.',
+        );
+      } finally {
+        setSheetDataLoading(false);
+      }
+    },
+    [],
+  );
+
   useEffect(() => {
     fetchDashboardData();
-  }, [fetchDashboardData]);
+    fetchSheetTabs();
+  }, [fetchDashboardData, fetchSheetTabs]);
+
+  useEffect(() => {
+    if (activeView === 'data-sheet' && activeSheetName) {
+      fetchSingleSheet(activeSheetName);
+    }
+  }, [activeView, activeSheetName, fetchSingleSheet]);
 
   const stats = useMemo(() => computeTalentStats(talents), [talents]);
 
@@ -424,12 +510,60 @@ export default function App() {
     setFormModalOpen(true);
   };
 
+  const handleSelectSheetTab = (sheetName: string) => {
+    setActiveSheetName(sheetName);
+    setActiveView('data-sheet');
+  };
+
+  const handleSyncSheets = async () => {
+    setSheetSyncing(true);
+    setSheetError(null);
+    try {
+      const response = await fetch('/api/sheets/sync', { method: 'POST' });
+      const body = (await response.json()) as SheetTabsResponse & {
+        message?: string;
+      };
+      if (!response.ok) {
+        throw new Error(body.message || 'Sinkronisasi Google Sheet gagal.');
+      }
+      sheetCacheRef.current.clear();
+      setSheetTabs(body.tabs);
+      if (body.spreadsheetUrl) {
+        setSpreadsheetUrl(body.spreadsheetUrl);
+      }
+      const nextTarget =
+        (activeSheetName &&
+        body.tabs.some((t) => t.name === activeSheetName)
+          ? activeSheetName
+          : body.tabs[0]?.name) || null;
+      setActiveSheetName(nextTarget);
+      if (nextTarget) {
+        await fetchSingleSheet(nextTarget, true);
+      }
+      showToastBanner(
+        `Berhasil menyinkronkan ${body.tabs.length} tab dari Google Sheet.`,
+      );
+    } catch (err) {
+      setSheetError(
+        err instanceof Error
+          ? err.message
+          : 'Gagal menyinkronkan Google Sheet.',
+      );
+    } finally {
+      setSheetSyncing(false);
+    }
+  };
+
   return (
     <div className="min-h-screen flex bg-[#F4F6F9] text-slate-900">
       <Sidebar
         activeView={activeView}
         onSelectView={setActiveView}
         stats={stats}
+        sheetTabs={sheetTabs}
+        activeSheetName={activeSheetName}
+        sheetTabsLoading={sheetTabsLoading}
+        onSelectSheetTab={handleSelectSheetTab}
         desktopOpen={desktopSidebarOpen}
         onCloseDesktop={() => setDesktopSidebarOpen(false)}
         mobileOpen={mobileMenuOpen}
@@ -484,6 +618,10 @@ export default function App() {
                     'Absensi Per Shift — DW (Daily Worker)'}
                   {activeView === 'attendance-recap' &&
                     'Rekap Absensi Kurir & DW'}
+                  {activeView === 'data-sheet' &&
+                    (activeSheetName
+                      ? `Data Sheet — ${activeSheetName.trim()}`
+                      : 'Data Sheet Google Spreadsheet')}
                   {activeView === 'dw-portal' &&
                     'Portal DW ANTARAJA (HUBCODE: STR)'}
                   {activeView === 'dw-vendor' &&
@@ -495,24 +633,26 @@ export default function App() {
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 shrink-0">
-              <button
-                type="button"
-                onClick={handleExportCsv}
-                className="inline-flex items-center gap-1.5 rounded border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap shrink-0"
-              >
-                <Download className="h-3.5 w-3.5 text-slate-500" />
-                <span className="hidden sm:inline">Export CSV</span>
-              </button>
-              <button
-                type="button"
-                onClick={openAddModal}
-                className="inline-flex items-center gap-1.5 rounded bg-[#6E2B8B] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#5B2174] whitespace-nowrap shrink-0"
-              >
-                <Plus className="h-3.5 w-3.5" />
-                <span>Tambah Talent</span>
-              </button>
-            </div>
+            {activeView !== 'data-sheet' && (
+              <div className="flex items-center gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={handleExportCsv}
+                  className="inline-flex items-center gap-1.5 rounded border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap shrink-0"
+                >
+                  <Download className="h-3.5 w-3.5 text-slate-500" />
+                  <span className="hidden sm:inline">Export CSV</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={openAddModal}
+                  className="inline-flex items-center gap-1.5 rounded bg-[#6E2B8B] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#5B2174] whitespace-nowrap shrink-0"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>Tambah Talent</span>
+                </button>
+              </div>
+            )}
           </div>
         </header>
 
@@ -633,6 +773,27 @@ export default function App() {
               <AttendanceRecapView
                 sessions={attendanceSessions}
                 loading={loading}
+                onShowToast={showToastBanner}
+              />
+            )}
+
+            {activeView === 'data-sheet' && (
+              <DataSheetView
+                tabs={sheetTabs}
+                activeSheetName={activeSheetName}
+                spreadsheetUrl={spreadsheetUrl}
+                sheetData={activeSheetData}
+                loading={sheetTabsLoading || sheetDataLoading}
+                syncing={sheetSyncing}
+                error={sheetError}
+                onSelectSheet={handleSelectSheetTab}
+                onSyncSheets={handleSyncSheets}
+                onRetry={() => {
+                  fetchSheetTabs();
+                  if (activeSheetName) {
+                    fetchSingleSheet(activeSheetName, true);
+                  }
+                }}
                 onShowToast={showToastBanner}
               />
             )}

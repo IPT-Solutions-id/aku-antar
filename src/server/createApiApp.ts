@@ -19,6 +19,10 @@ import {
   validateSessionAttendanceConflicts,
   validateTalentInput,
 } from '../utils/talentLogic.ts';
+import {
+  getSheetTabsPayload,
+  getSingleSheetPayload,
+} from './sheetService.ts';
 
 export interface PersistedDatabase {
   talents: TalentRecord[];
@@ -405,6 +409,61 @@ export function createApiApp() {
     );
     saveDatabase(db);
     res.json({ deleted: true, id });
+  });
+
+  app.get('/api/sheets/tabs', async (_req, res) => {
+    try {
+      const payload = await getSheetTabsPayload(false);
+      res.json(payload);
+    } catch (error) {
+      res.status(502).json({
+        message:
+          error instanceof Error
+            ? `Gagal membaca Google Spreadsheet: ${error.message}`
+            : 'Gagal membaca daftar tab Google Spreadsheet.',
+      });
+    }
+  });
+
+  app.get('/api/sheets/tab', async (req, res) => {
+    const requestedName =
+      typeof req.query.name === 'string' ? req.query.name : '';
+    if (!requestedName.trim()) {
+      res.status(400).json({ message: 'Parameter nama sheet wajib diisi.' });
+      return;
+    }
+
+    try {
+      const sheet = await getSingleSheetPayload(requestedName, false);
+      if (!sheet) {
+        res.status(404).json({
+          message: `Sheet "${requestedName}" tidak ditemukan di workbook.`,
+        });
+        return;
+      }
+      res.json(sheet);
+    } catch (error) {
+      res.status(502).json({
+        message:
+          error instanceof Error
+            ? `Gagal memuat sheet "${requestedName}": ${error.message}`
+            : `Gagal memuat sheet "${requestedName}".`,
+      });
+    }
+  });
+
+  app.post('/api/sheets/sync', async (_req, res) => {
+    try {
+      const payload = await getSheetTabsPayload(true);
+      res.json(payload);
+    } catch (error) {
+      res.status(502).json({
+        message:
+          error instanceof Error
+            ? `Sinkronisasi Google Sheet gagal: ${error.message}`
+            : 'Sinkronisasi Google Sheet gagal.',
+      });
+    }
   });
 
   return app;
