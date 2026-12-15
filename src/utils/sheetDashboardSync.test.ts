@@ -9,6 +9,7 @@ import type { ParsedSheetData, ParsedSheetRow } from '../types/sheet.ts';
 import {
   extractAttendanceSessionsFromSheetApril,
   extractDailyMetricsFromSheet9,
+  extractDailyMetricsFromWorkbook,
   extractTalentsFromWorkbook,
   isLegacyDummySessionId,
   isLegacyDummyTalentId,
@@ -145,6 +146,69 @@ describe('sheetDashboardSync pure logic', () => {
     assert.equal(metrics[1].totalPlaced, 5);
     assert.equal(metrics[1].target, 6);
     assert.equal(metrics[1].fulfillmentRate, 83);
+  });
+
+  it('merges Sheet9 and RECAP ALLOCATION MONITORING chronologically with Recap taking precedence', () => {
+    const sheets = {
+      Sheet9: makeMockSheet('Sheet9', [
+        {
+          Date: '10/10/2026',
+          Position: 'Satria SS',
+          Allocation: '1',
+          Absensi: '1',
+        },
+        {
+          Date: '10/19/2026',
+          Position: 'Satria SS',
+          Allocation: '5',
+          Absensi: '5',
+        },
+      ]),
+      'RECAP ALLOCATION MONITORING': makeMockSheet('RECAP ALLOCATION MONITORING', [
+        {
+          Tanggal: '10/19/2026',
+          Location: 'SWKY0',
+          Position: 'Satria SS',
+          Allocation: '7',
+          Absensi: '7',
+        },
+        {
+          Tanggal: '11/13/2026',
+          Location: 'BJM',
+          Position: 'Sorter HUB',
+          Allocation: '4',
+          Absensi: '3',
+        },
+        {
+          Tanggal: '12/14/2026',
+          Location: 'KDON0',
+          Position: 'Satria SS',
+          Allocation: '10',
+          Absensi: '8',
+        },
+        {
+          Tanggal: '',
+          Location: 'Z',
+          Position: '',
+          Allocation: '',
+          Absensi: '',
+        },
+      ]),
+    };
+
+    const metrics = extractDailyMetricsFromWorkbook(sheets);
+    assert.equal(metrics.length, 4);
+    assert.deepEqual(
+      metrics.map((m) => m.date),
+      ['2026-10-10', '2026-10-19', '2026-11-13', '2026-12-14'],
+    );
+    assert.equal(metrics[0].target, 1);
+    assert.equal(metrics[1].target, 7);
+    assert.equal(metrics[1].totalPlaced, 7);
+    assert.equal(metrics[2].dwPlaced, 3);
+    assert.equal(metrics[2].kurirPlaced, 0);
+    assert.equal(metrics[3].kurirPlaced, 8);
+    assert.equal(metrics[3].fulfillmentRate, 80);
   });
 
   it('extracts & deduplicates talents across sheets while stripping invalid rows', () => {

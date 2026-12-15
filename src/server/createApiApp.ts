@@ -13,7 +13,7 @@ import type {
 } from '../types/talent.ts';
 import {
   extractAttendanceSessionsFromSheetApril,
-  extractDailyMetricsFromSheet9,
+  extractDailyMetricsFromWorkbook,
   extractTalentsFromWorkbook,
   isLegacyDummySessionId,
   isLegacyDummyTalentId,
@@ -164,7 +164,7 @@ async function getWorkbookDerivedPayload() {
   try {
     const state = await getSheetWorkbookState(false);
     const talents = extractTalentsFromWorkbook(state.sheetsByName);
-    const dailyMetrics = extractDailyMetricsFromSheet9(state.sheetsByName);
+    const dailyMetrics = extractDailyMetricsFromWorkbook(state.sheetsByName);
     const attendanceSessions = extractAttendanceSessionsFromSheetApril(
       state.sheetsByName,
       talents,

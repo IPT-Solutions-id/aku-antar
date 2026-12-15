@@ -182,10 +182,10 @@ export function maskSensitiveNumber(value: string, visibleEnd = 4): string {
 export function computeDailyPlacementTrend(
   talents: TalentRecord[],
   baseMetrics: DailyPlacementMetric[],
-  days: 7 | 14 | 30,
+  days: 7 | 14 | 30 | 'all',
   seedIds: ReadonlySet<string>,
 ): DailyPlacementMetric[] {
-  const sliced = baseMetrics.slice(-days);
+  const sliced = days === 'all' ? baseMetrics : baseMetrics.slice(-days);
 
   // Count non-seed/non-sheet (newly added by user) active placements by date
   const addedByDate = new Map<string, { kurir: number; dw: number }>();

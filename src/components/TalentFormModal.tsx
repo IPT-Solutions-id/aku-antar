@@ -3,6 +3,8 @@ import { X } from 'lucide-react';
 import { ANTARAJA_HUBS, BANK_OPTIONS } from '../data/seedData';
 import type { TalentFormInput, TalentRecord } from '../types/talent';
 import { validateTalentInput } from '../utils/talentLogic';
+import { SearchableDropdown } from './SearchableDropdown';
+import { SelectField } from './SelectField';
 
 interface TalentFormModalProps {
   isOpen: boolean;
@@ -327,18 +329,19 @@ export function TalentFormModal({
                 >
                   Jenis Bank *
                 </label>
-                <select
+                <SelectField
                   id="field-bank"
+                  variant="form"
                   value={form.jenisBank}
                   onChange={(e) => updateField('jenisBank', e.target.value)}
-                  className="w-full rounded border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-[#6E2B8B] focus:outline-none"
+                  className="w-full"
                 >
                   {BANK_OPTIONS.map((bank) => (
                     <option key={bank} value={bank}>
                       {bank}
                     </option>
                   ))}
-                </select>
+                </SelectField>
                 {errors.jenisBank && (
                   <p className="mt-1 text-[11px] text-red-600">
                     {errors.jenisBank}
@@ -362,7 +365,7 @@ export function TalentFormModal({
                     updateField('noRekening', e.target.value.replace(/\D/g, ''))
                   }
                   placeholder="5220481920"
-                  className="w-full rounded border border-slate-300 px-3 py-2 text-xs font-mono text-slate-900 focus:border-[#6E2B8B] focus:outline-none"
+                  className="h-9 w-full rounded-md border border-slate-300 px-3 text-xs font-mono text-slate-900 focus:border-[#6E2B8B] focus:outline-none focus:ring-2 focus:ring-[#6E2B8B]/15"
                 />
                 {errors.noRekening && (
                   <p className="mt-1 text-[11px] text-red-600">
@@ -387,7 +390,7 @@ export function TalentFormModal({
                     updateField('namaPenerima', e.target.value);
                   }}
                   placeholder="Sesuai buku tabungan"
-                  className="w-full rounded border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-[#6E2B8B] focus:outline-none"
+                  className="h-9 w-full rounded-md border border-slate-300 px-3 text-xs text-slate-900 focus:border-[#6E2B8B] focus:outline-none focus:ring-2 focus:ring-[#6E2B8B]/15"
                 />
                 {errors.namaPenerima && (
                   <p className="mt-1 text-[11px] text-red-600">
@@ -411,17 +414,18 @@ export function TalentFormModal({
                 >
                   Posisi *
                 </label>
-                <select
+                <SelectField
                   id="field-posisi"
+                  variant="form"
                   value={form.posisi}
                   onChange={(e) =>
                     updateField('posisi', e.target.value as 'Kurir' | 'DW')
                   }
-                  className="w-full rounded border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-[#6E2B8B] focus:outline-none"
+                  className="w-full"
                 >
                   <option value="Kurir">Kurir</option>
                   <option value="DW">DW (Daily Worker)</option>
-                </select>
+                </SelectField>
                 {errors.posisi && (
                   <p className="mt-1 text-[11px] text-red-600">
                     {errors.posisi}
@@ -436,20 +440,18 @@ export function TalentFormModal({
                 >
                   Penempatan (Hub ANTARAJA) *
                 </label>
-                <input
+                <SearchableDropdown
                   id="field-penempatan"
-                  type="text"
-                  list="antaraja-hub-list"
+                  variant="form"
                   value={form.penempatan}
-                  onChange={(e) => updateField('penempatan', e.target.value)}
+                  onChange={(val) => updateField('penempatan', val)}
+                  options={mergedHubs}
+                  allowCustomValue
                   placeholder="Pilih atau ketik nama Hub"
-                  className="w-full rounded border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-[#6E2B8B] focus:outline-none"
+                  searchPlaceholder="Cari Hub atau ketik baru..."
+                  menuPlacement="top"
+                  className="w-full"
                 />
-                <datalist id="antaraja-hub-list">
-                  {mergedHubs.map((hub) => (
-                    <option key={hub} value={hub} />
-                  ))}
-                </datalist>
                 {errors.penempatan && (
                   <p className="mt-1 text-[11px] text-red-600">
                     {errors.penempatan}
@@ -464,8 +466,9 @@ export function TalentFormModal({
                 >
                   Status *
                 </label>
-                <select
+                <SelectField
                   id="field-status"
+                  variant="form"
                   value={form.status}
                   onChange={(e) =>
                     updateField(
@@ -473,11 +476,11 @@ export function TalentFormModal({
                       e.target.value as 'Aktif' | 'Non-Aktif',
                     )
                   }
-                  className="w-full rounded border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-[#6E2B8B] focus:outline-none"
+                  className="w-full"
                 >
                   <option value="Aktif">Aktif</option>
                   <option value="Non-Aktif">Non-Aktif</option>
-                </select>
+                </SelectField>
                 {errors.status && (
                   <p className="mt-1 text-[11px] text-red-600">
                     {errors.status}

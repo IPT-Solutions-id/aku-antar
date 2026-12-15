@@ -1,0 +1,316 @@
+							
+DKI JAKARTA							
+No	Type	HUB	STAGING POINT	STAGING CODE	REGION	AREA	ALAMAT
+1	Cluster	STR	Kembangan Utara	KEMB0	JABODETABEK KALBAR	Kota Adm. Jakarta Barat	Jalan Puri Kembangan No.18 RT.12/RW.03 Kembangan Selatan Jakarta Barat
+2	Cluster	STR	Kembangan	KBAN0	JABODETABEK KALBAR	Kota Adm. Jakarta Barat	Jl Meruya Selatan, Kelurahan Meruya Selatan, Kecamatan Kembangan, Jakarta Barat
+3	Cluster	STR	Tambora	TAMB0	JABODETABEK KALBAR	Kota Adm. Jakarta Barat	Jl. Duri Raya Selatan RT.5/RW.2, Duri Sel., Kec. Tambora, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11270
+4	Cluster	STR	Cengkareng	CGKG0	JABODETABEK KALBAR	Kota Adm. Jakarta Barat	Jl. Anggrek Raya 7, RT.9/RW.9, Kapuk, Kecamatan Cengkareng, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11720
+5	Cluster	STR	Kalideres	KDER0	JABODETABEK KALBAR	Kota Adm. Jakarta Barat	Jalan Utan Jati Blok 9B-2, 9B-3. 9B3A RT. 011/RW. 001 Kelurahan Kalideres, Kecamatan Kalideres, Jakarta Barat, Provinsi DKI Jakarta
+6	Cluster	STR	SC08/Cengkareng	CKAR0	JABODETABEK KALBAR	Kota Adm. Jakarta Barat	Jl. Kamal Raya No.21, RT.7/RW.8, Cengkareng Bar., Kecamatan Cengkareng, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11730
+7	Cluster	STR	Taman Sari	TAMS0	JABODETABEK KALBAR	Kota Adm. Jakarta Barat	Jl. Mangga Dua Raya No.9 10, RT.10/RW.2, Pinangsia, Kec. Taman Sari, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11110
+8	Cluster	STR	SC02/Tambora	TBOR0	JABODETABEK KALBAR	Kota Adm. Jakarta Barat	Jl. Gedong Panjang No.2BD, RT.5/RW.10, Pekojan, Kec. Tambora, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11240
+9	SS	STR	Shopee Express International	SHPX0	JABODETABEK KALBAR	Kota Adm. Jakarta Barat	Ruko Puri Gardena blok B no 3, RT.2/RW.18, Pegadungan, Kec. Kalideres, Jakarta, Daerah Khusus Ibukota Jakarta 11830
+10	Cluster	STR	Tanjung Priuk	TPRI0	JABODETABEK KALBAR	Kota Adm. Jakarta Utara	Jl. Danau Indah Barat Blok B9 No.1, RT.5/RW.10, Sunter Jaya, Kec. Tj. Priok, Jkt Utara, Daerah Khusus Ibukota Jakarta 14360
+11	Cluster	STR	Cengkareng	CGKE0	JABODETABEK KALBAR	Kota Adm. Jakarta Utara	Jl. Kapuk Kamal Raya No.53A, RT.1/RW.3, Kapuk, Kecamatan Cengkareng, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11720
+12	Cluster	STR	Koja	KOJA0	JABODETABEK KALBAR	Kota Adm. Jakarta Utara	Jl Walang baru VI RT.05 / RW.07, Kelurahan Tugu Utara, Kecamatan Koja, Jakarta Utara
+13	Cluster	STR	Kelapa Gading	KLPG0	JABODETABEK KALBAR	Kota Adm. Jakarta Utara	Jl. Kelapa Nias Raya PC-1/12 Rt.001/ Rw.017 Kelurahan Pegangsaan Dua, Kecamatan Kelapa Gading, Kota Jakarta Utara - DKI Jakarta
+14	HUB	STR	HUB Sunter	-	JABODETABEK KALBAR	Kota Adm. Jakarta Utara	Jl. Yos Sudarso No.Kav. 46-47, RT.9/RW.13, Sungai Bambu, Tj. Priok, Kota Jkt Utara, Daerah Khusus Ibukota Jakarta 14330
+15	Cluster	STR	SC20/Pesanggrahan	PESG0	JABODETABEK KALBAR	Kota Adm. Jakarta Selatan	Jl. RC. Veteran Raya No.23, RT.4/RW.12, Bintaro, Kec. Pesanggrahan, Kota Jakarta Selatan
+16	Cluster	HLM	Jagakarsa	JGKA0	JABODETABEK KALBAR	Kota Adm. Jakarta Selatan	Jl Moh Kahfi 1 No 3 RT.002, RW.006, Jagakarsa, jakarta selatan
+17	Cluster	HLM	Kebayoran Baru	KBYB0	JABODETABEK KALBAR	Kota Adm. Jakarta Selatan	Jalan Ketimun I / Jalan RS Fatmawati nomor 1 dan 2 Kelurahan Gandaria Utara, Kecamatan Kebayoran Baru, Jakarta Selatan
+18	Cluster	HLM	Pasar Minggu	PSMG0	JABODETABEK KALBAR	Kota Adm. Jakarta Selatan	Jl H Samali, Kelurahan Pejaten, Kecamatan Pasar Minggu, Jakarta Selatan
+19	Cluster	HLM	Setiabudi	STIB0	JABODETABEK KALBAR	Kota Adm. Jakarta Selatan	Jl. Setia Budi III No.24A, RT.1/RW.3, Kelurahan Kuningan Setiabudi, Kecamatan Setiabudi, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12910
+20	Cluster	HLM	Tebet	TBET0	JABODETABEK KALBAR	Kota Adm. Jakarta Timur	Jl. Asem Baris Raya No.23A 6, RT.6/RW.4, Kb. Baru, Kec. Tebet, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12830
+21	Cluster	STR	Cakung	CKNG0	JABODETABEK KALBAR	Kota Adm. Jakarta Timur	Jl Raya Pulo Gebang No. 3, RT.003/RW.004, Kelurahan Ujung Menteng, Kecamatan Cakung, Kota Jakarta Timur, DKI Jakarta
+22	Cluster	STR	Pulo Gadung	PGAD0	JABODETABEK KALBAR	Kota Adm. Jakarta Timur	Jl. Rawamangun Muka Timur No.07, RT.2/RW.12, Rawamangun, Kec. Pulo Gadung, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13220
+23	Cluster	HLM	Cipayung	CPYU0	JABODETABEK KALBAR	Kota Adm. Jakarta Timur	Jl. Setu Cipayung, RT.5/RW.4, Cilangkap, Kec. Cipayung, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13870
+24	Cluster	HLM	Kramat Jati	KRAJ0	JABODETABEK KALBAR	Kota Adm. Jakarta Timur	Jalan Cililitan Besar Nomor 87, Rt. 003, Rw. 009, Kelurahan Cililitan, Kecamatan Kramat Jati, Kota Administrasi Jakarta Timur, Daerah Khusus Ibukota Jakarta
+25	Cluster	STR	Duren Sawit 1	DUSW0	JABODETABEK KALBAR	Kota Adm. Jakarta Timur	Jl. Pahlawan Revolusi No.11D, RT.5/RW.3, Keluarahan Pondok Bambu, Kecamatan Duren Sawit, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13430
+26	Cluster	STR	SC31/Duren Sawit	DSWT0	JABODETABEK KALBAR	Kota Adm. Jakarta Timur	Jl. Taman Malaka Selatan No.4 Blok L1, RT.3/RW.9, Pd. Klp., Kec. Duren Sawit, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13450
+27	Cluster	STR	Cakung Timur	CKUN0	JABODETABEK KALBAR	Kota Adm. Jakarta Timur	Perumahan Jakarta Garden City Cluster The Savoy Blok B.1 Nomor 52, Kelurahan Cakung Timur, Kecamatan Cakung, Jakarta Timur
+28	Cluster	HLM	Pasar Rebo	PREB0	JABODETABEK KALBAR	Kota Adm Jakarta Timur	Jl. Gongseng Raya No.2-4, RT.7/RW.10, Cijantung, Kec. Ps. Rebo, Kota Jakarta Timur, Daerah Khusus Ibukota, Jakarta 13770
+29	HUB	HLM	HUB Halim	-	JABODETABEK KALBAR	Kota Adm. Jakarta Timur	Graha Intirub, Jl. Cililitan Besar, RT.7/RW.11, Kb. Pala, Makasar, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13650
+30	Cluster	HLM	Tanah Abang	TANB0	JABODETABEK KALBAR	Kota Adm. Jakarta Pusat	Jl. Pejompongan III No.2, RT.2/RW.5, Kelurahan Bendungan Hilir, Kecamatan Tanah Abang, Kota Jakarta Pusat, Daerah Khusus Ibukota Jakarta 10210
+31	Cluster	STR	SC19/Kemayoran	KYOR0	JABODETABEK KALBAR	Kota Adm. Jakarta Pusat	Jl. Let. Jend. Suprapto No.579. A dan 579 RT 009/01 Kel. Cempaka Baru Kec. Kemayoran, Jakarta Pusat
+32	Cluster	STR	SC18/Kemayoran	KMYN0	JABODETABEK KALBAR	Kota Adm. Jakarta Pusat	Jl. Bungur Besar 20 No.5, RT.12/RW.2, Gn. Sahari Sel., Kec. Kemayoran, Kota Jakarta Pusat, Daerah Khusus Ibukota Jakarta 10610
+33	Cluster	STR	Menteng	METG0	JABODETABEK KALBAR	Kota Adm. Jakarta Pusat	Jl. Kb. Sirih Tim. Dalam No.9-35 9, RT.9/RW.5, Kb. Sirih, Kec. Menteng, Kota Jakarta Pusat
+							
+							
+BANTEN							
+No	Type	HUB	STAGING POINT	STAGING CODE	REGION	AREA	ALAMAT
+1	SS	SRG	Penancangan	PNCG0	JABODETABEK KALBAR	Kota Serang	Jl. Flamboyan Parung Belakang Terminal, Kelurahan Panancangan, Kecamatan Cipocok Jaya, Kota Serang, Banten 42124
+2	SS	SRG	Masigit	MSGT0	JABODETABEK KALBAR	Kota Cilegon	Perumahan Metro Cilegon, Cluster Boulevard Blok E1 No.1, Masigit, Jombang, Cilegon
+3	SS	SRG	Cijorolebak	CJRL0	JABODETABEK KALBAR	Kab. Lebak	Jalan By Pass Rangkasbitung RT. 004/RW. 09 Kelurahan Cijorolebak, Kecamatan Rangkasbitung, Kabupaten Lebak, Provinsi Banten
+4	SS	SRG	Ranjeng	RNJE0	JABODETABEK KALBAR	Kab. Serang	Jl. TB. Nabei, Ranjeng, Kec. Ciruas, Kabupaten Serang, Banten 42182
+5	SS	SRG	Sukaratu	SKRU0	JABODETABEK KALBAR	Kab. Pandeglang	Jl. Raya Cibiuk No.16, Sukaratu, Kec. Majasari, Kabupaten Pandeglang, Banten 42211
+6	SS	SRG	Junti	JNTI0	JABODETABEK KALBAR	Kab. Serang	Jl. Gabus, Kelurahan Junti, Kec. Jawilan, Kabupaten Serang, Banten 42177
+7	SS	SRG	Mekarbaru	MKBR0	JABODETABEK KALBAR	Kab. Serang	Jl Raya Ciruas - Petir, Desa Mekarbaru, Kecamatan Petir, Kabupaten Serang, Banten
+8	SS	SRG	Kramatwatu	KRWT0	JABODETABEK KALBAR	Kab. Serang	Komplek KHI Blok D-11 No.29B, Kelurahan Kramatwatu, Kecamatan Kramatwatu, Kabupaten Serang, Povinsi Banten
+9	SS	SRG	Lebakdenok	LBDN0	JABODETABEK KALBAR	Kota Cilegon	Jl. Ir. Sutami, Kel. Lebakdenok, Kec. Citangkil, Kota Cilegon, Banten 42442
+10	SS	SRG	Kasemen	KSMN0	JABODETABEK KALBAR	Kota Serang	Jl. Warung jaud KM. 5 Kp. Sukabela pos Kel. Kasemen kec. Kasemen Kota Serang - Banten
+11	SS	SRG	Taktakan	TKTK0	JABODETABEK KALBAR	Kota Serang	Jl. Raya Takari Kp. Cigabus RT. 02/RW. 08 Desa Taktakan, Kecamatan Taktakan, Kota Serang, Provinsi Banten
+12	SS	SRG	Kelunjukan	KLJK0	JABODETABEK KALBAR	Kota Serang	KAV BRI No 1b. Kelurahan Kelunjukan, Kecamatan Ciracas, Kota Serang, Banten
+13	SS	SRG	Sindangsari	SDGS0	JABODETABEK KALBAR	Kab. Serang	Kp.Ranca lutung RT.002 RW.004 desa sindang sari Pabuaran serang
+14	HUB	SRG	HUB Serang	-	JABODETABEK KALBAR	Kab. Serang	Jalan Raya Serang - Jakarta KM. 14 No 8 (Gudang A4) Desa Sentul, Kecamatan Kragilan, Kab. Serang, Provinsi Banten
+							
+							
+TANGERANG							
+No	Type	HUB	STAGING POINT	STAGING CODE	REGION	AREA	ALAMAT
+1	Cluster	STR	SF06/Serpong	SRPG0	JABODETABEK KALBAR	Kota Tangerang	Jl. Lengkong Gudang Timur Raya, Lengkong Gudang Tim., Kec. Serpong, Kota Tangerang Selatan, Banten 15310
+2	Cluster	STR	Ciputat	CPTA0	JABODETABEK KALBAR	Kota Tangerang Selatan 	Jl. Cendrawasih Raya, RT.001/RW.001 Kel, Sawah Lama, Kec. Ciputat, Kota Tangerang Selatan, Banten 15413
+3	Cluster	STR	SF08/Serpong	SPON0	JABODETABEK KALBAR	Kota Tangerang Selatan	Jl. Puspitek, Gg. Kembang, Buaran, Kec. Serpong, Kota Tangerang Selatan, Banten 15316
+4	Cluster	STR	Karang Tengah	KRTH0	JABODETABEK KALBAR	Kota Tangerang	Ciledug Mas, Jl. HOS Cokroaminoto No.02 Blok D, RT.003/RW.004, Sudimara Tim., Kec. Karang Tengah, Kota Tangerang, Banten 15151
+5	Cluster	STR	Serpong Utara	SRUT0	JABODETABEK KALBAR	Kota Tangerang Selatan 	Jl. Jelupang Utama, Jelupang, Kec. Serpong Utara, Kota Tangerang Selatan, Banten 15323
+6	Cluster	STR	SF09/Ciputat	CIPU0	JABODETABEK KALBAR	Kota Tangerang Selatan 	Jl. RE Martadinata No.38 Blk. B, Ciputat, Kec. Ciputat, Kota Tangerang Selatan
+7	Cluster	STR	Cisauk	CSUK0	JABODETABEK KALBAR	Kab. Tangerang	Jl. Raya Cisauk, Sampora, Kec. Cisauk, Kabupaten Tangerang, Banten 15345
+8	Cluster	STR	Tangerang	TGER0	JABODETABEK KALBAR	Kota Tangerang Selatan	Jl. Supriadi RT.001/RW.005, Tanah Tinggi, Kec. Tangerang, Kota Tangerang, Banten 15119
+9	Cluster	STR	Cipondoh	CPOD0	JABODETABEK KALBAR	Kota Tangerang	Gudang  RCTS Jl. Green Lake City Boulevard No.53, RT.001/RW.001, Gondrong, Kec. Cipondoh, Kota Tangerang, Banten 15146
+10	Cluster	STR	Periuk	PRIU0	JABODETABEK KALBAR	Kota Tangerang	Ruko Rotterdam, Business Centre, Blok D16-D17, Sangiang Jaya, Kec. Periuk, Kota Tangerang, Banten 15132
+11	Cluster	STR	Pagedangan	PGED0	JABODETABEK KALBAR	Kab. Tangerang	Jl. Raya Legok Karawaci, Kp. Angris, RT.003/001 Kel. Madang Kec. Pagedangan Kab. Tangerang
+12	SC	STR	Benda	BEDA0	JABODETABEK KALBAR	Kota Tangerang	Duta Garden Square, Blok A 12, Jurumudi, Kec. Benda, Kota Tangerang, Banten 15124
+13	SS	SRG	Curug Wetan	CRWT0	JABODETABEK KALBAR	Kab. Tangerang	Jl. Diklat Pemda No.06, Desa Curug Wetan, Kecamatan Curug, Kabupaten Tangerang, Provinsi Banten
+14	SS	SRG	Gelam Jaya	GLMJ0	JABODETABEK KALBAR	Kab. Tangerang	Ruko taman sakura Blok RYDR No.7 Jl. Perumahan Bumi Indah, Gelam Jaya, PasarKemis, Tangerang, Banten 15560
+15	SS	SRG	Kaliasin 	KLAS0	JABODETABEK KALBAR	Kab. Tangerang	Kp. Palis RT. 003/RW. 001 Kelurahan Kaliasin, Kecamatan Balaraja, Kabupaten Tangerang, Provinsi Banten
+16	SS	SRG	Cirarab	CRRB0	JABODETABEK KALBAR	Kab. Tangerang	Jalan H. Tabri RT. 002/RW. 002 Desa Cirarab, Kecamatan Legok, Kabupaten Tangerang, Provinsi Banten
+17	SS	STR	Karanggan	KRGA0	JABODETABEK KALBAR	Kota Tangerang Selatan	Komplek Serpong Lagoon RA/19 RT. 002/RW. 007 Kel. Karanggan, Kec. Setu Kota Tangerang Selatan - Banten
+18	SS	STR	Sepatan	SPTN0	JABODETABEK KALBAR	Kab. Tangerang	Ruko Orlin Blok A No.6 (Ruko Imperial Park) Jl. Raya Mauk KM 11, Sepatan, Tangerang, Banten 15520
+19	SS	SRG	Gembong	GMBG0	JABODETABEK KALBAR	Kab. Tangerang	Jalan Raya  Serang Balaraja KM. 30 Kelurahan Gembong, Kecamatan Balaraja, Kabupaten Tangerang, Provinsi Banten
+20	SS	SRG	Kaduang	KADU0	JABODETABEK KALBAR	Kab. Tangerang	Perum Tataka Puri C 1/36 RT. -/RW. - Kelurahan Kadu, Kecamatan Curug, Kabupaten Tangerang, Provinsi Banten
+21	SS	SRG	Raya Harmoni	RYHR0	JABODETABEK KALBAR	Kab. Tangerang	Ruko Perum Mutiara Puri Harmoni, Jl. Raya Harmoni, Kelurahan Sukamanah, Kecamatan Rajeg, Kabupaten Tangerang, Provinsi Banten
+22	SS	SRG	Tigaraksa	TGRK0	JABODETABEK KALBAR	Kab. Tangerang	Jl. Aria Jaya Santika No.6, Tigaraksa, Kec. Tigaraksa, Kabupaten Tangerang, Banten 15720
+23	SS	STR	Kampung Besar	KPUB0	JABODETABEK KALBAR	Kab. Tangerang	Jl. Raya Kyai H. Mushonif, Kp. Besar, Kec. Teluknaga, Kabupaten Tangerang, Banten 15510
+24	SS	SRG	Mekar Bakti	MKBI0	JABODETABEK KALBAR	Kab. Tangerang	Jl. EcoPolis Arcade No.75 No VC.01/79, Mekar Bakti, Kec. Panongan, Kabupaten Tangerang, Banten 15710
+25	SS	STR	Kramat	KRMT0	JABODETABEK KALBAR	Kab. Tangerang	Jalan Raya Kramat Sukawali RT. 001/RW. 001 Desa Kramat, Kecamatan Pakuhaji, Kabupaten Tangerang, Provinsi Banten
+							
+							
+JAWA BARAT							
+No	Type	HUB	STAGING POINT	STAGING CODE	REGION	AREA	ALAMAT
+1	Cluster	STR	Mustika Jaya	MTJY0	JABODETABEK KALBAR	Kota Bekasi	Jl. Raya Mustikasari No.45, RT.003/RW.003, Mustikasari, Kec. Mustika Jaya, Kota Bks, Jawa Barat 17157
+2	Cluster	HLM	Jatisampurna	JTSA0	JABODETABEK KALBAR	Kota Bekasi	Jl. Raya Pabuaran No.115, RT.005/RW.004, Jatiranggon, Kec. Jatisampurna, Kota Bks, Jawa Barat 17431
+3	Cluster	HLM	Pondok Gede	PDGD0	JABODETABEK KALBAR	Kota Bekasi 	Jl. Jatimakmur Raya No.99/2, RT.004/RW.011, Kelurahan Jatimakmur,Kecamatan Pondokgede, Kota Bekasi, Jawa Barat.
+4	Cluster	STR	Bekasi Utara	BKSU0	JABODETABEK KALBAR	Kota Bekasi 	Jl. Raya Perjuangan Blok 3 No.41, RT.001/RW.001, Harapan Baru, Kec. Bekasi Utara, Kota Bks, Jawa Barat 17123
+5	Cluster	STR	Bekasi Selatan	BKSL0	JABODETABEK KALBAR	Kota Bekasi 	Jl. Rajawali Raya No.05 Rt.008/002, Kelurahan Kayuringin Jaya, Kecamatan Bekasi Selatan, Kota Bekasi
+6	LH	LH40	LH40	LH40	JABODETABEK KALBAR	Kab. Bekasi	Jl. Central Ruko Selang 3-7, Wanasari, Kec. Cibitung, Kabupaten Bekasi, Jawa Barat 17520
+7	SS	STR	Karang Satria	KSTR0	JABODETABEK KALBAR	Kab. Bekasi	Jl. Raya Karang Satria No.02, RT.07/RW.01, Karangsatria, Kec. Tambun Utara, Kabupaten Bekasi, Jawa Barat 17150
+8	SS	KRW	Telajung	TJUG0	JABODETABEK KALBAR	Kab. Bekasi	Graha Asri Residence Blok F1 No.08 Desa Telajung, Kecamatan Cikarang Barat, Kabupaten Bekasi Provinsi Jawa Barat, 17530
+9	SS	KRW	Jatireja	JTRJ0	JABODETABEK KALBAR	Kab. Bekasi	Ruko Je-Walk Jababeka, Blok A A19, Jatireja, Cikarang Timur, Bekasi Regency, West Java 17530
+10	SS	KRW	Karangasih	KASH0	JABODETABEK KALBAR	Kab. Bekasi	Jl. KH. Fudholi 73-40, Karangasih, Kec. Cikarang Utara, Kabupaten Bekasi, Jawa Barat 17530
+11	SS	KRW	Pasirsari	PSRI0	JABODETABEK KALBAR	Kab. Bekasi	Jl. Gemalapik Raya Ruko Megah Cikarang No. 14, Desa Pasirsari, Kecamatan Cikarang Selatan, Kabupaten Bekasi, Provinsi Jawa Barat
+12	SS	KRW	Waringin Jaya	WRIG0	JABODETABEK KALBAR	Kab. Bekasi	Kp. Baleker, RT. 002, RW. 003, Kel. Waringin Jaya, Kec. Kedungwaringin, Kab. Bekasi, Jawa Barat
+13	SS	KRW	Sukamahi	SKMH0	JABODETABEK KALBAR	Kab. Bekasi	Ruko Notre Dame A.20 Jalan Boulevard Deltamas, Kelurahan Sukamahi, Kecamatan Cikarang Pusat, Kabupaten Bekasi, Provinsi Jawa Barat
+14	SS	KRW	Aster	ASTR0	JABODETABEK KALBAR	Kab. Bekasi	Jalan Aster (Depan Perum Star Perdana), Desa Sukamanah, Kecamatan Sukatani, Kabupaten Bekasi, Provinsi Jawa Barat
+15	SS	KRW	Sukaragam	SKRG0	JABODETABEK KALBAR	Kab. Bekasi	Jl. Raya Serang Cibarusah No.7, Sukaragam, Kec. Serang Baru, Kabupaten Bekasi, Jawa Barat 17330
+16	SS	KRW	Telaga Asih	TLAS0	JABODETABEK KALBAR	Kab. Bekasi	Jl. Telaga Asih Raya N0. 22 Cibitung, Kelurahan Telaga Asih, Kecamatan Cikarang Barat, Kabupaten Bekasi, Jawa Barat
+17	SS	KRW	Sindangjaya	SDJY0	JABODETABEK KALBAR	Kab. Bekasi	Kp. Pulo Rengas RT. 007/RW. 003 Kelurahan Sindangjaya, Kecamatan Cabangbungin, Kabupaten Bekasi, Provinsi Jawa Barat
+18	SS	KRW	Lambangsari	LBSR0	JABODETABEK KALBAR	Kab. Bekasi	Jl. Setia Darma 19, Desa Lambangsari, Kecamatan Tambun selatan, Kabupaten Bekasi, Provinsi Jawa Barat
+19	SS	STR	Setia Asih	STIA0	JABODETABEK KALBAR	Kab. Bekasi	Jl. Puri Harapan No.37, Setia Asih, Kec. Tarumajaya, Kota Bks, Jawa Barat 17125
+20	SS	KRW	Setia Mulya	STMY0	JABODETABEK KALBAR	Kab. Bekasi	Kp Lagoa Jl Tarumajaya, Kelurahan Setia Mulya, Kecamatan Tarumajaya, Kabupaten Bekasi, Jawa Barat.
+21	HUB	KRW	HUB Karawang	-	JABODETABEK KALBAR	Kab. Karawang	Jl. Raya Karawang Cikampek Km 9.3, Gintungkerta, Klari, Gintungkerta, Kec. Klari, Kabupaten Karawang, Jawa Barat 41371
+22	Cluster	HLM	Pancoran Mas	PCRM0	JABODETABEK KALBAR	Kota Depok	Jl. Raya Citayam Kel No.15, RT.001/RW.005, Bojong Pd. Terong, Kec. Pancoran Mas, Kota Depok, Jawa Barat 16436
+23	Cluster	HLM	Tapos	TPOS0	JABODETABEK KALBAR	Kota Depok	Kp. Cilangkap RT. 001/RW. 011 Kelurahan Cilangkap, Kecamatan Tapos, Kota Depok, Provinsi Jawa Barat
+24	Cluster	HLM	Bojongsari	BGSR0	JABODETABEK KALBAR	Kota Depok	Jl. Raya Bojongsari, Rt.001/Rw.001, Kelurahan Curug, Kecamatan Bojongsari, Kota Depok, Jawa Barat 16517
+25	Cluster	HLM	Sukmajaya	SMJA0	JABODETABEK KALBAR	Kota Depok	Jl. Raya Bogor Blok Jagal No.33, Cisalak, Kec. Sukmajaya, Kota Depok, Jawa Barat 16416
+26	Cluster	HLM	SE02/Pancoran Mas	PMAS0	JABODETABEK KALBAR	Kota Depok	Jl. Raya Sawangan RT.001/RW.009 Kel. Mampang Kec. Pancoran Mas, Depok, Jawa Barat
+27	Cluster	HLM	Cinere	CNER0	JABODETABEK KALBAR	Kota Depok	Jl. Bukit Cinere Raya No.89d, RT.2, Kelurahan Gandul, Kecamatan Cinere, Kota Depok, Jawa Barat 16514
+28	Cluster	HLM	Bogor Timur	BGOT0	JABODETABEK KALBAR	Kota Bogor	Jl. Sukasari I No.14 Rt.006/ Rw.002 Kelurahan Sukasari, Kecamatan Bogor Timur, Kota Bogor, Provinsi Jawa Barat
+29	LH	LH41	LH41	LH41	JABODETABEK KALBAR	Kab. Bogor	Jalan Lingkungan Harum Manis, Kelurahan Cirimekar, Kecamatan Cibinong, Kab. Bogor, Jawa Barat
+30	LH	LH15	LH15	LH15	JABODETABEK KALBAR	Kab. Bogor	RUKO RPM V Jl. Metland Transyogi No.49, Cileungsi, Bogor Regency, West Java 16820
+31	SS	HLM	Bojong Indah	BJIN0	JABODETABEK KALBAR	Kab. Bogor	Jalan Haji Mawi Ruko Warung Ambek No. 2 Kelurahan Bojong Indah, Kecamatan Parung, Kabupaten Bogor, Provinsi Jawa Barat
+32	SS	HLM	Tajur Halang 	TJHL0	JABODETABEK KALBAR	Kab. Bogor	Jl. Raya Kalisuren, Tonjong, Tajur Halang, Bogor, Jawa Barat 16320
+33	SS	HLM	Cibatok II	CBTO0	JABODETABEK KALBAR	Kab. Bogor	Jalan Kapten Dasuki, Kel. Cibatok 1, Kec. Cibungbulang, Kab. Bogor 16630
+34	SS	HLM	Sindangbarang	SDBR0	JABODETABEK KALBAR	Kota Bogor	R24 Komplek Ruko De Botanica, Jl. Letjen Ibrahim Adjie, Kel. Sindangbarang, Kec. Bogor Barat, Kota Bogor, Jawa Barat
+35	SS	SRG	Bunar	BUNR0	JABODETABEK KALBAR	Kab. Bogor	Jalan Cigudeg KM. 38 Kelurahan Bunar, Kecamatan Cigudeg, Kabupaten Bogor, Provinsi Jawa Barat
+36	SS	STR	Pengasinan	PGAS0	JABODETABEK KALBAR	Kab. Bogor	Perumahan Serpong Natura City Jalan Natura Utama No. 368, Desa Pengasinan, Kecamatan Gunung Sindur, Kabupaten Bogor
+37	SS	STR	Parungpanjang	PRPJ0	JABODETABEK KALBAR	Kab. Bogor	Ruko The River Blok RB-06, Jalan Raya M. Toha RT. 003/RW. 004, Desa Parungpanjang, Kecamatan Parungpanjang, Kabupaten Bogor, Provinsi Jawa Barat
+38	SS	HLM	Cilebut Timur	CLBT0	JABODETABEK KALBAR	Kab. Bogor	Perum. Cilebut Residence 2 Ruko No. 6 RT. 001/RW. 004, Kelurahan Cilebut Barat, Kecamatan Sukaraja, Kabupaten Bogor, Provinsi Jawa Barat – 16710
+39	SS	HLM	Cilember	CLBR0	JABODETABEK KALBAR	Kab. Bogor	Jalan Raya Puncak Cilember RT. 001/RW. 001, Desa Cilember, Kecamatan Cisarua, Kabupaten Bogor, Provinsi Jawa Barat
+40	SS	HLM	Kadumanggu	KDUM0	JABODETABEK KALBAR	Kota Bogor	Comersial Center, Jl. Raya Sirkuit Sentul No.620, Kelurahan Kadumanggu, Kecamatan Babakan Madang, Kabupaten Bogor, Jawa Barat 16810
+41	SS	HLM	Mulyaharja	MLYH0	JABODETABEK KALBAR	Kota Bogor	Jl. Bogor Nirwana Residence No.12a, RW No.12 RT 06, RT.06/RW.12, Kp. Parung Jambu, Mulyaharja, Kec. Bogor Sel., Kota Bogor, Jawa Barat 16135
+42	SS	HLM	Caringin	CGIN0	JABODETABEK KALBAR	Kab. Bogor	Griya Caringin Permai Blok A.1 No.16, Jl.Mayjen H.E Sukma, Desa Caringin, Kecamatan Caringin, Kab. Bogor, Jawa Barat
+43	SS	HLM	Sukamantri	SKMN0	JABODETABEK KALBAR	Kab. Bogor	Jalan Nyalindung 8-33, Kelurahan Sukamantri, Kecamatan Tamansari, Kabupaten Bogor, Provinsi Jawa Barat
+44	SS	HLM	Cileungsi Kidul	CLKU0	JABODETABEK KALBAR	Kab. Bogor	Ruko Permata Cibubur Blok L5 No. 12, Kelurahan Cileungsi Kidul, Kecamatan Cileungsi, Kabupaten Bogor, Jawa Barat.
+45	SS	HLM	Sukamaju	SKMJ0	JABODETABEK KALBAR	Kab. Bogor	Citra Indah City, Ruko Shopping Street, Blok SS08 No. 1, Desa Sukamaju, Kecamatan Jonggol, Kabupaten Bogor, Provinsi Jawa Barat
+46	SS	HLM	Tlajung Udik	TLJU0	JABODETABEK KALBAR	Kab. Bogor	Ruko Putri Indah Blok C No. 20, Tlajung Udik, Kec. Gn. Putri, Kabupaten Bogor, Jawa Barat 16969.
+47	SS	HLM	Karang Asem Barat	KASB0	JABODETABEK KALBAR	Kab. Bogor	Jl. Karang Asem Barat No.37, Kelurahan Karang Asem Barat, Kecamatan Citeureup, Kabupaten Bogor, Provinsi Jawa Barat 16810
+48	SS	HLM	Tengah	TNGH0	JABODETABEK KALBAR	Kab. Bogor	Jl. KSR Dadi Kusmayadi No.75, Tengah, Kec. Cibinong, Kabupaten Bogor, Jawa Barat 16914
+49	SS	SKB	Dayeuhluhur	DYLH0	JABODETABEK KALBAR	Kota Sukabumi	Jalan Dayeuhluhur RT. 009/RW. 002 Kelurahan Dayeuhluhur, Kecamatan Warudoyong, Kota Sukabumi, Provinsi Jawa Barat
+50	SS	SKB	Pelabuhanratu	PLRT0	JABODETABEK KALBAR	Kab. Sukabumi	Cidadap, Simpenan, Sukabumi Regency, West Java
+51	SS	SKB	Sundawenang	SNDW0	JABODETABEK KALBAR	Kab. Sukabumi	Jl. Siliwangi RT. 012/RW. 05, Kelurahan Sundawenang, Kecamatan Parung Kuda, Kabupaten Sukabumi, Provinsi Jawa Barat
+52	SS	SKB	Swakarya	SWKY0	JABODETABEK KALBAR	Kab. Sukabumi	Jl. Surade-Ujung Genteng, Kelurahan Swakarya, Kecamatan Surade, Kabupaten Sukabumi, Jawa Barat 43179
+53	SS	SKB	Pesanggrahan	PASG0	JABODETABEK KALBAR	Kab. Sukabumi	Jl Baros-Cikadu Kp. Malangbong, RT.004/RW.004, Kel. Pasanggrahan, Kec. Sagaranten, Kab. Sukabumi, Jawa Barat
+54	SS	SKB	Pembangunan	PBGN0	JABODETABEK KALBAR	Kota Sukabumi	Jalan Pembangunan RT. 001/RW. 004 Kelurahan Babakan, Kecamatan Cibeureum, Kota Sukabumi, Provinsi Jawa Barat
+55	SS	SKB	Cimahi	CMHI0	JABODETABEK KALBAR	Kab. Sukabumi	Jl. Lingkar Selatan, Kelurahan Cimahi, Kecamatan Cicantayan, Kab. Sukabumi, Jawa Barat 43152
+56	HUB	SKB	HUB Sukabumi	-	JABODETABEK KALBAR	Kab. Sukabumi	Kelurahan Cibadak, Kecamatan Cibadak, Kab. Sukabumi, Jawa Barat 43351
+							
+							
+JAWA TIMUR							
+No	Type	HUB	STAGING POINT	STAGING CODE	REGION	AREA	ALAMAT
+1	Cluster	TEGM0	Tenggilis Mejoyo	TEGM	JTBNT KAL SULAM PAPUA	Kota Surabaya	Jl. Raya Prapen No.63, Panjang Jiwo, Kec. Tenggilis Mejoyo, Kota SBY, Jawa Timur 60299
+2	Cluster	KDAG0	Kandangan	KDAG	JTBNT KAL SULAM PAPUA	Kota Surabaya	Jl. Klakah Rejo Surabaya No. 5, Kandangan, Kec. Benowo, Surabaya, Jawa Timur 60199
+3	Cluster	LKAS0	Lakarsantri	LKAS	JTBNT KAL SULAM PAPUA	Kota Surabaya	Jl Lidah Wetan No. 12A, Kelurahan Lidah Kulon, Kecamatan Lakarsantri, Kota Surabaya, Jawa Timur
+4	Cluster	SWAN0	Sawahan	SWAN	JTBNT KAL SULAM PAPUA	Kota Surabaya	Jl. Banyu Urip No.362, Kupang Krajan, Kec. Sawahan, Surabaya, Jawa Timur 60253
+5	Cluster	GUBE0	Gubeng	GUBE	JTBNT KAL SULAM PAPUA	Kota Surabaya	Jl Kertajaya No. 224 Kelurahan Kertajaya, Kecamatan Gubeng, Kota Surabaya, Jawa Timur
+6	Cluster	SMKT0	Simokerto	SMKT	JTBNT KAL SULAM PAPUA	Kota Surabaya	Jl Tambak Adi 126-128 Tambakrejo, Simokerto, Surabaya
+7	LH	LH23	LH23	LH23	JTBNT KAL SULAM PAPUA	Kota Malang	Jl. Simpang Sulfat Selatan No 29, Pandanwangi, Kota Malang, Jawa Timur
+8	SS	KDR	Jagalan	JGLN0	JTBNT KAL SULAM PAPUA	Kota Kediri	Jl. Sriwijaya No. 68, Kelurahan Jagalan, Kecamatan Kota Kediri, Kota Kediri, Provinsi Jawa Timur
+9	SS	KDR	Tanjungsari	TJSI0	JTBNT KAL SULAM PAPUA	Kota Blitar	Jl. Bengawan solo no 112, Tanjungsari, Kec. Sukorejo Kota Blitar
+10	SS	KDR	Pelem	PELM0	JTBNT KAL SULAM PAPUA	Kab. Kediri	Jl. Veteran No 57, Desa Pelem, Kecamatan Pare, Kabupaten Kediri, Provinsi Jawa Timur
+11	SS	KDR	Wlingi	WLIN0	JTBNT KAL SULAM PAPUA	Kab. Blitar	Jl. Hayam Wuruk, Kelurahan Wlingi, Kecamatan Wlingi, Kabupaten Blitar, Jawa Timur
+12	SS	KDR	Sumbergedong	SBGD0	JTBNT KAL SULAM PAPUA	Kab. Trenggalek	Jl. Diponegoro no. 37 RT 002 RW 001 Desa Sumbergedong Kecamatan Trenggalek Kabupaten Trenggalek 66316
+13	SS	KDR	Tamanan	TMAN0	JTBNT KAL SULAM PAPUA	Kab. Tulungagung	Jalan Ki Mangun Sarkoro No. 8, Kelurahan Tamanan, Kecamatan Tulungagung, Kabupaten Tulungagung, Provinsi Jawa Timur
+14	SS	KDR	Tegalan	TGLN0	JTBNT KAL SULAM PAPUA	Kab. Kediri	Dusun Tegalan RT. 001/RW. 01 Kelurahan Tegalan, Kecamatan Kandat, Kabupaten Kediri, Provinsi Jawa Timur
+15	SS	KDR	Suruh	SRUH0	JTBNT KAL SULAM PAPUA	Kab. Trenggalek	Jalan Raya Suruh - Dongko RT. 029/RW. 011, Kelurahan Suruh, Kecamatan Karangan, Kabupaten Trenggalek, Provinsi Jawa Timur
+16	SS	KDR	Kasreman	KSRM0	JTBNT KAL SULAM PAPUA	Kab. Kediri	Pengkol Ds kasreman Kec. Kandangan Kab Kediri
+17	SS	KDR	Maduretno	MRTN0	JTBNT KAL SULAM PAPUA	Kab. Kediri	Jalan Raya Papar Pare RT. 001/RW. 001 Kelurahan Maduretno, Kecamatan Papar, Kabupaten Kediri, Provinsi Jawa Timur
+18	SS	KDR	Bakalan	MRON0	JTBNT KAL SULAM PAPUA	Kab. Kediri	Jl Raya Nganjuk - Kediri, Desa Maron, Kec Banyakan, Dsn Genengan, Kabupaten Kediri, Jawa Timur
+19	SS	KDR	Sodo	SODO0	JTBNT KAL SULAM PAPUA	Kab. Tulungagung	Jalan Raya Sodo, RT 004, RW 004, Kelurahan Sodo, Kecamatan Pakel, Kabupaten Tulungagung, Provinsi Jawa Timur
+20	SS	KDR	Tlogo	TLGO0	JTBNT KAL SULAM PAPUA	Kab. Blitar	Jl. Raya Tlogo No.09 RT 01 RW02 Desa Tlogo Kecamatan Kanigoro, Kab. Blitar, Jatim
+21	SS	MAD	Kanigoro	KNGR0	JTBNT KAL SULAM PAPUA	Kota Madiun	Jl. Pilang Werda, Pilangbango, Kartoharjo, Madiun City, East Java 63116
+22	SS	MAD	Purwosari	PWSR0	JTBNT KAL SULAM PAPUA	Kab. Madiun	Jalan Panglima Sudirman RT. 01/RW. 005 Kelurahan Purwosari, Kecamatan Wonosari, Kabupaten Madiun, Provinsi Jawa Timur
+23	SS	MAD	Brotonegaran	BRTO0	JTBNT KAL SULAM PAPUA	Kab. Ponorogo	Jl. Imam Bonjol No.75, Brakungan, Brotonegaran, Kec. Ponorogo, Kabupaten Ponorogo, Jawa Timur 63414
+24	SS	MAD	Margomulyo	MMLY0	JTBNT KAL SULAM PAPUA	Kab. Ngawi	Jl. Basuki Rahmat, Kel. Margomulyo, Kec. Ngawi, Kabupaten Ngawi, Jawa Timur 63217
+25	SS	MAD	Candirejo	CDRJ0	JTBNT KAL SULAM PAPUA	Kab. Magetan	Jalan Wolter Monginsidi No. 42 (Barat SPBU Candi), RT001, RW001, Desa Candirejo, Kecamatan Magetan, Kab. Magetan, Jawa Timur
+26	SS	MAD	Purworejo Geger	PJGG0	JTBNT KAL SULAM PAPUA	Kab. Madiun	Jalan Raya Ponorogo - Madiun RT. 02/RW. 011 Kelurahan Purworejo, Kecamatan Geger, Kabupaten Madiun, Provinsi Jawa Timur
+27	SS	MAD	Jiwan	JWAN0	JTBNT KAL SULAM PAPUA	Kota Madiun	Jl Jiwan Bar No 06, Jiwan Utara, Jiwan, Kab. Madiun, Jatim
+28	SS	MAD	Turi	TURI0	JTBNT KAL SULAM PAPUA	Kab. Ponorogo	Jl. Jend.Sudirman Tempel Turi Jetis, Ponorogo, Jawa Timur 63473
+29	SS	MAD	Widodaren	WDDR0	JTBNT KAL SULAM PAPUA	Kab. Ngawi	Jalan Raya Gendingan - Walikukun RT. 02/RW. 02 Kelurahan Widodaren, Kecamatan Widodaren, Kabupaten Ngawi, Provinsi Jawa Timur
+30	SS	KDR	Plandi	PLND0	JTBNT KAL SULAM PAPUA	Kab. Jombang	Jl. Sumatera, RT./RW/RW.025/002, Plandi, Kec. Jombang, Kabupaten Jombang, Jawa Timur 61471
+31	SS	SBY	Trucuk	TCUK0	JTBNT KAL SULAM PAPUA	Kab. Bojonegoro	Jl. Lettu Suyitno, Ds. Trucuk, Kec. Trucuk, Kabupaten Bojonegoro, Jawa Timur 62155
+32	SS	KDR	Gatot Subroto	GTSB0	JTBNT KAL SULAM PAPUA	Kab. Nganjuk	Jl. Gatot Subroto, Kauman, Kec. Nganjuk, Kabupaten Nganjuk, Jawa Timur 64411
+33	SS	SBY	Mondokan	MNDK0	JTBNT KAL SULAM PAPUA	Kab. Tuban	Ruko Letda Sucipto Blok 06 PS 37 RT. 000/RW. 00 Kelurahan Mondokan, Kecamatan Tuban, Kabupaten Tuban, Provinsi Jawa Timur
+34	SS	SBY	Made	MADE0	JTBNT KAL SULAM PAPUA	Kab. Lamongan	Jl. Mastrip No.110, Made, Kec. Lamongan Kabupaten Lamongan, Jawa Timur
+35	SS	SBY	Karangkembang	KRKB0	JTBNT KAL SULAM PAPUA	Kab. Lamongan	Karangkembang RT. 000/RW. 000 Kelurahan Karangkembang, Kecamatan Babat, Kabupaten Lamongan, Provinsi Jawa Timur
+36	SS	SBY	Dengok	DGOK0	JTBNT KAL SULAM PAPUA	Kab. Blora	Jl. Raya Surabaya No. 45, Dusun Dengok, Kec. Padangan, Kab. Bojonegoro, Jawa Timur.
+37	SS	SBY	Paciran	PCRA0	JTBNT KAL SULAM PAPUA	Kab. Lamongan	Jalan Raya deandles, RT.02/RW.09, Paciran, Kec. Paciran, Kabupaten Lamongan, Jawa Timur 62254
+38	SS	SBY	Sumberejo	SBER0	JTBNT KAL SULAM PAPUA	Kab. Tuban	Ds. Betengrowo RT 03 RW 04, Kel. Sumberejo, Kec. Rengel, Kab. Tuban
+39	SS	SBY	Sumuragung	SMAG0	JTBNT KAL SULAM PAPUA	Kab. Bojonegoro	Jl. Raya Sumuragung RT 09 RW 03, Sumberejo, Kab. Bojonegoro, Jawa Timur.
+40	SS	KDR	Sambiroto	SBRT0	JTBNT KAL SULAM PAPUA	Kab. Nganjuk	Jl. Achmad Yani RT004/RW004, Dsn Kwajon, Desa Sambiroto, Kec. Baron, Kab. Nganjuk, Jawa Timur
+41	SS	SBY	Warungdowo	WRDW0	JTBNT KAL SULAM PAPUA	Kota Pasuruan	Jl. Raya Warungdowo, Ds. Warungdowo Utara, Kec. Pohjentrek, Kab. Pasuruan
+42	SS	SBY	Kalisalam	KLIS0	JTBNT KAL SULAM PAPUA	Kota Probolinggo	Jl. Raya Dringu, RT.001/RW.001, Ds. Kalisalam, Kec. Dringu, Kabupaten Probolinggo, Jawa Timur 67271
+43	SS	SBY	Bulu	BULU0	JTBNT KAL SULAM PAPUA	Kab. Probolinggo	Desa Bulu, Kecamatan Kraksaan, Kabupaten Probolinggo, Jawa Timur
+44	SS	MLG	Petungasri	PTUS0	JTBNT KAL SULAM PAPUA	Kab. Pasuruan	Jalan Lingkar Pandaan Bypass Macanan, Kelurahan Petungasri, Kecamatan Pandaan,Kabupaten Pasuruan, Jawa Timur
+45	SS	MLG	Pagentan	PGTA0	JTBNT KAL SULAM PAPUA	Kab. Malang	Jl Singosari Regency No. 5 Kav 12, Kel. Pagentan, Kec Singosari, Kab Malang, Jawa Timur
+46	SS	JMR	Ditotrunan	DTRU0	JTBNT KAL SULAM PAPUA	Kab. Lumajang	Jl. Suruji Barat No.67, Ditotrunan, Kec. Lumajang, Kabupaten Lumajang, Jawa Timur 67313
+47	SS	JMR	Pasirian	PSRN0	JTBNT KAL SULAM PAPUA	Kab. Lumajang	Dusun Gaplek RT002 RW 002, Kelurahan Pasirian, Kec Pasirian, Kab Lumajang
+48	SS	SBY	Tongas Wetan	TGWT0	JTBNT KAL SULAM PAPUA	Kab. Probolinggo	Jl. Raya Lumbang No.226 Krajan, Desa Tongas Wetan, Kecamatan Tongas, Kabupaten Probolinggo, Provinsi Jawa Timur
+49	SS	JMR	Banyuputih Lor	BPTL0	JTBNT KAL SULAM PAPUA	Kab. Lumajang	Jl. Raya Lumajang - Jember, Gladak Serang, Banyuputih Lor, Kec. Randuagung, Kabupaten Lumajang, Jawa Timur 67354
+50	SS	MLG	Dinoyo	DINY0	JTBNT KAL SULAM PAPUA	Kota Malang	Jalan Letjen Haryono MT 133/8 Kelurahan Dinoyo, Kecamatan Lowokwaru, Kota Malang, Provinsi Jawa Timur
+51	SS	MLG	Mojorejo	MJOR0	JTBNT KAL SULAM PAPUA	Kota Batu	Jl. Ir. Soekarno No.212 Mojorejo, Kec Junrejo Batu
+52	SS	MLG	Cepokomulyo	CPOM0	JTBNT KAL SULAM PAPUA	Kab. Malang	Jl. Sumedang No.43 RT.12 RW.02, Kelurahan Cepokomulyo, Kecamatan Kepanjen, Kab. Malang, Jawa Timur
+53	SS	MLG	Putat Lor	PTLO0	JTBNT KAL SULAM PAPUA	Kab. Malang	Jl. Hayam Wuruk Rt.001/ Rw.001 Desa Putat Lor, Kecamatan Gondanglegi, Kabupaten Malang, Jawa Timur 65174
+54	SS	MLG	Bunutwetan	BNUW0	JTBNT KAL SULAM PAPUA	Kab. Malang	Jl. Raya Bunut Wetan No.375, Krajan, Bunut Wetan, Kec. Pakis, Kabupaten Malang, Jawa Timur 65154
+55	SS	MLG	Lesanpuro	LSPR0	JTBNT KAL SULAM PAPUA	Kota Malang	Jalan Raya Kerinci E1-C 20 Kav. A, Kelurahan Lesanpuro, Kecamatan Kedungkandang, Kota Malang, Provinsi Jawa Timur
+56	SS	MLG	Gading Kasri	GDKS0	JTBNT KAL SULAM PAPUA	Kota Malang	Jalan Simpang Bondowoso 23B, Kelurahan Gading Kasri, Kecamatan Klojen, Kota Malang, Provinsi Jawa Timur
+57	SS	MLG	Pamotan	PMOT0	JTBNT KAL SULAM PAPUA	Kab. Malang	Jl. Ahmad Yani, Pamotan, Kec. Dampit, Kabupaten Malang, Jawa Timur 65181
+58	SS	MLG	Pandanwangi	PDWI0	JTBNT KAL SULAM PAPUA	Kota Malang	Jl. Simpang Sulfat Selatan No 29, Pandanwangi, Kota Malang, Jawa Timur
+59	SS	JMR	Dawuhan	DWHN0	JTBNT KAL SULAM PAPUA	Kab. Situbondo	Jl. Wijaya Kusuma No.36B, Parse, Dawuhan, Kec. Situbondo, Kabupaten Situbondo, Jawa Timur 68311
+60	SS	JMR	Pengantigan	PGTG0	JTBNT KAL SULAM PAPUA	Kab. Banyuwangi	Jl. MH Thamrin No, 152, Kelurahan Pengantigan, Kecamatan Banyuwangi, Kabupaten Banyuwangi, Jawa Timur
+61	SS	JMR	Tamansari	TMNS0	JTBNT KAL SULAM PAPUA	Kab. Bondowoso	Jl. Santawi No.47, Nangkaan Timur, Sukowiryo, Kec. Bondowoso, Kabupaten Bondowoso, Jawa Timur 68219
+62	SS	JMR	Antirogo	ATRG0	JTBNT KAL SULAM PAPUA	Kab. Jember	Jl. Tawang Mangu, Tlogo Wetan, Antirogo, Kec. Sumbersari, Kabupaten Jember, Jawa Timur 68124
+63	SS	JMR	Balung Lor	BLLR0	JTBNT KAL SULAM PAPUA	Kab. Jember	JL Balung Jenggawah Wetan Kali Desa Balung Lor
+64	SS	JMR	Besuki	BSUK0	JTBNT KAL SULAM PAPUA	Kab. Situbondo	Jl Garuda RT002 RW003, Kelurahan Besuki, Kecamatan Besuki, Kab Situbondo, Jawa Timur
+65	SS	JMR	Blambangan	BMBG0	JTBNT KAL SULAM PAPUA	Kab. Banyuwangi	Dusun Mangunreja, Blambangan, Kec. Muncar, Kabupaten Banyuwangi, Jawa Timur 68472
+66	SS	JMR	Wringin Agung	WRAG0	JTBNT KAL SULAM PAPUA	Kab. Banyuwangi	Jl. Yos Sudarso No.28, Sumberrejo, Wringin Agung, Kec. Gambiran, Kabupaten Banyuwangi, Jawa Timur 68486
+67	SS	SBY	Keboansikep	KBSP0	JTBNT KAL SULAM PAPUA	Kab. Sidoarjo	Jl. Raya Sukodono No.262, Sikep, Keboansikep, Kec. Gedangan, Kabupaten Sidoarjo, Jawa Timur 61254
+68	SS	SBY	Sidoklumpuk	SKLU0	JTBNT KAL SULAM PAPUA	Kab. Sidoarjo	Jl Kartini No 2 Kelurahan Sidoklumpuk, Kecamatan Sidoarjo, Kelurahan Sidoarjo, Jawa Timur
+69	SS	SBY	Kalisampurno	KSMP0	JTBNT KAL SULAM PAPUA	Kab. Sidoarjo	Desa Kalisampurno, RT.012/RW.004, Kecamatan Tanggulangin, Kabupaten Sidoarjo, Jawa Timur, 61272.
+70	SS	SBY	Sedatigede	SDTG0	JTBNT KAL SULAM PAPUA	Kab. Sidoarjo	Jalan Raya Bypass Juanda No. 5, Kelurahan Sedatigede, Kecamatan Sedati, Kabupaten Sidoarjo, Provinsi Jawa Timur
+71	SS	SBY	Kebonagung	KBNA0	JTBNT KAL SULAM PAPUA	Kab. Sidoarjo	Jl Raya Kebonagung No 39, Kelurahan Kebonagung, Kecamatan Sukodono, Kab Sidoarjo, Jawa Timur
+72	SS	SBY	Menanggal	MNGL0	JTBNT KAL SULAM PAPUA	Kab. Mojokerto	Jalan Gajah Mada, Sawah Dusun Menanggal, Desa Menanggal, Kecamatan Mojosari, Kabupaten Mojokerto, Provinsi Jawa Timur
+73	SS	SBY	Kemangsen	KMGS0	JTBNT KAL SULAM PAPUA	Kab. Sidoarjo	Ruko Center Poin Krian Blok F-01, Jalan Raya Mojokerto - Krian, Desa Kemangsen, Kecamatan Balongbendo, Kabupaten Sidoarjo, Provinsi Jawa Timur
+74	SS	SBY	Morowudi	MRWD0	JTBNT KAL SULAM PAPUA	Kab. Gresik	Jl. Raya Morowudi, Desa Morowudi, Kecamatan Cerme, Kabupaten Gresik, Provinsi Jawa Timur
+75	SS	SBY	Gemekan	GEMK0	JTBNT KAL SULAM PAPUA	Kab. Mojokerto	Jl Raya Brangkal Gemekan Sooko
+76	SS	SBY	Purwodadi	PWDI0	JTBNT KAL SULAM PAPUA	Kab. Gresik	Jalan Raya Sidayu, Kelurahan Purwodadi, Kecamatan Sidayu, Kabupaten Gresik, Provinsi Jawa Timur
+77	SS	SBY	Suci	SUCI0	JTBNT KAL SULAM PAPUA	Kab. Gresik	Jl. KH Safii 71-72 Komplek Ruko 10, Kelurahan Suci, Kecamatan Manyar, Kab Gresik, Jawa Timur
+78	SS	SBY	Pakaan Dajah	PKDJ0	JTBNT KAL SULAM PAPUA	Kab. Bangkalan	Jalan Raya Karestal, Desa Paka'an Dajah, Kecamatan Galis, Kabupaten Bangkalan, Provinsi Jawa Timur
+79	HUB	SBY	HUB Surabaya	-	JTBNT KAL SULAM PAPUA	Kota Surabaya	Jl. Tambak Osowilangun No. 5, Tambak Langon, Kec. Asemrowo, Kota Surabaya, Jawa Timur
+80	HUB	JMR	HUB Jember	-	JTBNT KAL SULAM PAPUA	Kab. Jember	Jalan Brawijaya, Desa Jubung, Kecamatan Sukorambi, Kabupaten Jember, Jawa Timur
+81	HUB	KDR	HUB Kediri	-	JTBNT KAL SULAM PAPUA	Kab. Kediri	Jl. Kapten Tendean No.230B, Rejomulyo, Kec. Kota, Kota Kediri, Jawa Timur 64129
+82	HUB	LMG	HUB Lamongan	-	JTBNT KAL SULAM PAPUA	Kab. Lamongan	Karangkembang RT. 000/RW. 000 Kelurahan Karangkembang, Kecamatan Babat, Kabupaten Lamongan, Provinsi Jawa Timur
+83	HUB	MAD	HUB Madiun	-	JTBNT KAL SULAM PAPUA	Kota Madiun	Jl. Pilang Werda, Pilangbango, Kartoharjo, Madiun City, East Java 63116
+84	HUB	MLG	HUB Malang	-	JTBNT KAL SULAM PAPUA	Kab. Malang	Jalan Raya Pakis No. 40, Kelurahan Pakisjajar, Kecamatan Pakis, Kabupaten Malang, Jawa Timur
+85	HUB	KDS	HUB Kudus	-	JTBNT KAL SULAM PAPUA	Kab. Kudus	Jalan Sudimoro, Ledok, Karangmalang, Kecamatan Gebog, Kabupaten Kudus, Jawa Tengah 59333
+							
+							
+BALI NUSRA							
+No	Type	HUB	STAGING POINT	STAGING CODE	REGION	AREA	ALAMAT
+1	LH	LH28	LH28	LH28	JTBNT KAL SULAM PAPUA	Kota Denpasar	Jalan Mertasari No. 7 Kelurahan Sidakarya, Kecamatan Denpasar Selatan, Kota Denpasar, Provinsi Bali
+2	SS	DPS	Sidakarya	SDKY0	JTBNT KAL SULAM PAPUA	Kota Denpasar	Jalan Mertasari No. 7 Kelurahan Sidakarya, Kecamatan Denpasar Selatan, Kota Denpasar, Provinsi Bali
+3	SS	DPS	Tuban	TBAN0	JTBNT KAL SULAM PAPUA	Kab. Badung	Jalan I Gusti Ngurah Rai, Kelurahan Tuban, Kecamatan Kuta, Kabupaten Badung, Provinsi Bali
+4	SS	DPS	Padangsambian Kaja	PSKJ0	JTBNT KAL SULAM PAPUA	Kab. Badung	Gg. Mangga, Padangsambian Kaja, Kec. Denpasar Bar., Kota Denpasar, Bali 80117
+5	SS	DPS	Beng	BENN0	JTBNT KAL SULAM PAPUA	Kab. Gianyar	Jl. Bukit Jati, Kelurahan Beng, Kec. Gianyar, Kabupaten Gianyar, Bali
+6	SS	DPS	Banyuning	BYNG0	JTBNT KAL SULAM PAPUA	Kab. Buleleng	Jalan P. Komodo Lingk. Banyuning Timur, Kelurahan Banyuning, Kecamatan Buleleng, Kabupaten Buleleng, Provinsi Bali
+7	SS	DPS	Lukluk	LUKL0	JTBNT KAL SULAM PAPUA	Kab. Badung	Jl. Raya Perang No.88a, Lukluk, Kec. Mengwi, Kabupaten Badung, Bali 80351
+8	SS	DPS	Tonja	TONJ0	JTBNT KAL SULAM PAPUA	Kota Denpasar	Jalan Gatot Subroto I/XV no 5, Tonja, Denpasar Utara, Kota Denpasar , Bali, Indonesia
+9	HUB	DPS	HUB Denpasar	-	JTBNT KAL SULAM PAPUA	Kota Denpasar	Jalan Gatot Subroto I, Kelurahan Tonja, Kecamatan Denpasar Utara, Kota Denpasar, Bali
+							
+							
+KALIMANTAN							
+No	Type	HUB	STAGING POINT	STAGING CODE	REGION	AREA	ALAMAT
+1	SS	PTK	Tanjung Hulu	TJHU0	JABODETABEK KALBAR	Kota Pontianak	2 Jl. Sei Landak Timur, Kelurahan Tanjung Hulu, Kecamatan Pontianak Timur, Kota Pontianak, Kalimantan Barat
+2	SS	PTK	Bukit Baru	BKBR0	JABODETABEK KALBAR	Kota Singkawang	Jalan Pramuka RT.006/ RW. 02, Kelurahan Bukit Batu, Kecamatan Singkawang Tengah, Kota Singkawang, Kalimantan Barat
+3	SS	PTK	Sungai Jawi	SGJW0	JABODETABEK KALBAR	Kota Pontianak	Jl. Dr. Wahidin. S No.89B, Sungai Jawi, Kec. Pontianak Kota, Kota Pontianak, Kalimantan Barat 78244
+4	SS	PTK	Kapur	KPUR0	JABODETABEK KALBAR	Kab. Kubu Raya	jl Desa Kapur komplek gading Garden No.B 11
+5	SS	PTK	Benua Melayu Darat	BMLD0	JABODETABEK KALBAR	Kota Pontianak	Jalan WR Supratman Blok A 11 Kelurahan Benua Melayu Darat, Kecamatan Pontianak Selatan, Kota Pontianak, Provinsi Kalimantan Barat
+6	HUB	PTK	HUB Pontianak	-	JABODETABEK KALBAR	Kab. Kubu Raya	Jalan Adi Sucipto RT. 005/RW. 003, Kelurahan Sungai Raya,   Kecamatan Sungai Raya, Kabupaten Kubu Raya, Kalimantan Barat
+7	SS	BJM	Pemurus Luas	PMRL0	JTBNT KAL SULAM PAPUA	Kota Banjarmasin	Jl. Tirta Dharma No.12, Pemurus Luar, Kec. Banjarmasin Tim., Kota Banjarmasin, Kalimantan Selatan 70238
+8	SS	BJM	Loktabat Utara	LKTU0	JTBNT KAL SULAM PAPUA	Kab. Banjarbaru	Jl.Karang Anyar 3 No. 15, Kelurahan Loktabat Utara, Kecamatan Banjarbaru Utara, Kota Banjar Baru Kalimantan Selatan
+9	SS	BJM	Gambut Barat 1	GBRT0	JTBNT KAL SULAM PAPUA	Kab. Banjar	Gambut Bar., Kec. Gambut, Kabupaten Banjar, Kalimantan Selatan 70652
+10	SS	BPP	Gunung Bahagia	GNBH0	JTBNT KAL SULAM PAPUA	Kota Balikpapan	Jl. Garuda, Gn. Bahagia, Kecamatan Balikpapan Selatan, Kota Balikpapan, Kalimantan Timur 76114
+11	SS	BPP	Batu Ampar	BAMP0	JTBNT KAL SULAM PAPUA	Kota Balikpapan	Jl. Soekarno Hatta Km. 6, Perum Bangun Reksa, Kelurahan Batu Ampar, Kecamatan Balikpapan Utara, Kota Balikpapan, Provinsi Kalimantan Timur
+12	XS	BJM	Pemuda	PMUD0	JTBNT KAL SULAM PAPUA	Kab. Tanah Laut	Pondok Safira No.B, Pemuda, Kec. Pelaihari, Kabupaten Tanah Laut, Kalimantan Selatan 70814
+13	HUB	BPP	HUB Balikpapan	-	JTBNT KAL SULAM PAPUA	Kota Balikpapan	Ruko Balikpapan Permai, Jl. Jendral Sudirman, Kel. Damai, Kecamatan Balikpapan Kota, Kota Balikpapan, Kalimantan Timur 76114
+14	HUB	BJM	HUB Banjarmasin	-	JTBNT KAL SULAM PAPUA	Kota Banjarmasin	Jl. Tirta Dharma No.12, Pemurus Luar, Kec. Banjarmasin Tim., Kota Banjarmasin, Kalimantan Selatan 70238
+							
+							
+INDONESIA BAGIAN TIMUR							
+No	Type	HUB	STAGING POINT	STAGING CODE	REGION	AREA	ALAMAT
+1	LH	LH25	LH25	LH25	JTBNT KAL SULAM PAPUA	Kota Makassar	Jalan Toddopuli Raya Timur, Kompleks Villa Surya Mas A2 Nomor 29, Kelurahan Paropo, Kecamatan Panakkukang, Kota Makassar, Sulawesi Selatan
+2	SS	MKS	Daya	DAYA0	JTBNT KAL SULAM PAPUA	Kota Makassar	Jl. Kapasa Raya Blok H2 No. 15 & 16 Kelurahan Daya, Kecamatan Biringkanaya, Kota Makassar, Provinsi Sulawesi Selatan
+3	SS	MND	Paal Dua	PLDA0	JTBNT KAL SULAM PAPUA	Kota Manado	JI. Yos Sudarso No.43, Kelurahan Paal Dua, Kecamatan Paal Dua, Kota Manado, Provinsi Sulawesi Utara
+4	SS	GTO	Tomulabutao	TMLB0	JTBNT KAL SULAM PAPUA	Kota Gorontalo	Jl. Rambutan Perumahan Balkin Blok A. No 2 Kel. Tomulabutao Kec. Dungingi Kota Gorontalo Prov. Gorontalo
+5	SS	PAL	Lolu Selatan	LOSL0	JTBNT KAL SULAM PAPUA	Kota Palu	Jl. Thamrin No. 27, Kel. Besusu Timur, Kec. Palu Timur, Kota Palu, Sulawesi Tengah
+6	SS	KDI	Bonggoeya	BGOY0	JTBNT KAL SULAM PAPUA	Kota Kendari	Jalan BTN 2, Kel Bonggoeya, Kecamatan Wua-Wua, Kota Kendari,  Sulawesi Tenggara
+7	SS	MKS	Timongang Lompoa	TMLP0	JTBNT KAL SULAM PAPUA	Kota Makassar	Jl. Pongtiku No.100Timungan Lompoa, Kec. Bontoala, Kota Makassar, Sulawesi Selatan 90151
+8	SS	TTE	Soa	SOAT0	JTBNT KAL SULAM PAPUA	Kota Ternate	Jalan Akebooca No. 350 Kelurahan Soa, Kecamatan Ternate Utara, Kota Ternate, Provinsi Maluku Utara
+9	SS	AMB	Batu Merah	BTMR0	JTBNT KAL SULAM PAPUA	Kota Ambon	Jl Kebun cengkeh BTN Manusela blok C no 21, Kel. Batu Merah, Kec. Sirimau, Kota Ambon, Maluku
+10	SS	MKS	Tamarunang	TMRG0	JTBNT KAL SULAM PAPUA	Kota Makassar	Jl. Nuri Baru No.83, Tamarunang, Kec. Mariso, Kota Makassar, Sulawesi Selatan 90121
+11	SS	MKS	Paropo	PRPO0	JTBNT KAL SULAM PAPUA	Kota Makassar	Jalan Toddopuli Raya Timur, Kompleks Villa Surya Mas A2 Nomor 29, Kelurahan Paropo, Kecamatan Panakkukang, Kota Makassar, Sulawesi Selatan
+12	SS	MTR	Pugutan Timur	PGUT0	JTBNT KAL SULAM PAPUA	Kota Mataram	Jl. Bung Karno Kelurahan Pungutan Timur, Kecamatan Mataram, Kota Mataram, Nusa Tenggara Barat
+13	SS	KPG	Oesapa Selatan	OSPS0	JTBNT KAL SULAM PAPUA	Kota Kupang	Jl. Piet A. Tallo RT. 001/RW. 001 Kelurahan Oesapa Selatan, Kecamatan Kelapa Lima, Kota Kupang
+14	XS	JAP	Koya Koso	KYKS0	JTBNT KAL SULAM PAPUA	Kota Jayapura	Perumahan Grand Vidi Lestari Blok E No.4 Kampung Koya Koso Kecamatan Abepura Kota Jayapura
+15	XS	SON	Malaingkedi	MLKD0	JTBNT KAL SULAM PAPUA	Kota Sorong	Jl. Kaiele pak lorong kedua, Malaingkedi, Kec. Malaimsimsa, Kota Sorong, Papua Barat Daya
+16	HUB	MKS	HUB Makassar	-	JTBNT KAL SULAM PAPUA	Kab. Maros	Jl. PU No. 40 Kelurahan Parangloe, Kecamatan Tamalanrea, Kota Makassar, Sulawesi Selatan
+							
+							
+SUMATERA							
+No	Type	HUB	STAGING POINT	STAGING CODE	REGION	AREA	ALAMAT
+1	LH	LH19	LH19	LH19	SUMATERA	Kota Medan	Jalan Jemadi No. 24, Kelurahan Pulau Brayan darat II, Kecamatan Medan Timur, Medan - Sumut
+2	SS	MDN	Pulo Brayan Darat II	PLBD0	SUMATERA	Kota Medan	Jalan Jemadi No. 24, Kelurahan Pulo Brayan Darat II, Kecamatan Medan Timur, Medan - Sumut
+3	SS	MDN	Merdeka	MRDK0	SUMATERA	Kota Medan	Jalan Sei Bagerpang No 18 Kelurahan Merdeka, Kecamatan Medan Baru, Kota Medan, Provinsi Sumatera Utara
+4	SS	MDN	Pandau Hulu II	PDHU0	SUMATERA	Kota Medan	Jl. HOS Cokroaminoto No.92, Pandau Hulu II, Kec. Medan Area, Kota Medan, Sumatera Utara 20232
+5	SS	MDN	Sei Sikambing B	SSKB0	SUMATERA	Kota Medan	Jl. Beo No. 72, Kelurahan Sei Sikambing B, Keca,atan Medan Sunggal, Kota Medan, Sumatera Utara 20119
+6	SS	MDN	Gedung Johor	GDJO0	SUMATERA	Kota Medan	Jl. Eka Warni No.54B, Kelurahan Gedung Johor, Kecamatan Medan Johor, Kota Medan, Sumatera Utara 20144
+7	SS	MDN	Rengas Pulau	RSPL0	SUMATERA	Kota Medan	Jl. Platina Raya Lingkungan XX masuk Gang, Kel. Rengas Pulau, Kec. Medan Marelan, Kota Medan
+8	SS	MDN	Medan Tenggara	MTGG0	SUMATERA	Kota Medan	Jl. Menteng Raya 33-340, Binjai, Kec. Medan Denai, Kota Medan, Sumatera Utara 20226
+9	SS	MDN	Kemenangan Tani	KMTN0	SUMATERA	Kota Medan	Jalan Bunga Lau No. 4 Kelurahan Kemenangan Tani, Kecamatan Medan Tuntungan, Kota Medan, Provinsi Sumatera Utara
+10	SS	PLB	Bandar Agung	BDAG0	SUMATERA	Kab. Lahat	Bandar Agung, Lahat, Kabupaten Lahat, Sumatra Selatan 31419
+11	XS	PLB	Air Paoh	ARPH0	SUMATERA	Kab. Ogan Komering Ulu	Jl. Kolonel Wahab Sarobu lrg Alma Residence 3 Blok B No. 15 , Kelurahan Air Paoh, Kecamatan Baturaja Timur, Kabupaten Ogan Komering Ulu, Sumatera Selatan 32211
+12	HUB	MDN	HUB Medan	-	SUMATERA	Kota Medan	Jalan Jemadi No. 24, Kelurahan Pulau Brayan darat II, Kecamatan Medan Timur, Medan - Sumut
+13	LH	LH24	LH24	LH24	SUMATERA	Kota Palembang	Jl. Pelita, 20 Ilir D II, Kec. Kemuning, Kota Palembang, Sumatera Selatan 30164
+14	SS	PLB	Karya Baru	KRYB0	SUMATERA	Kota Palembang	Jl. Perumda I No.C1C, Karya Baru, Kec. Alang-Alang Lebar, Kota Palembang, Sumatera Selatan 30961
+15	SS	PLB	20 Ilir D.Ii	DPID0	SUMATERA	Kota Palembang	Jl. Pelita No.2535 (ruko depan Alfamart Sekip Jaya), 20 ilir DII, Kemuning, Kota Palembang.
+16	SS	PLB	Kalidoni	KDON0	SUMATERA	Kota Palembang	Jl Urip Sumoharjo No. 068 RT 016, RW 004, Kelurahan Kalidoni, Kecamatan Kalidoni, Kota Palembang, 30119
+17	SS	PLB	Talang Jambe	TLJB0	SUMATERA	Kota Palembang	Jl. AMD RT. 015/RW. 004 Kelurahan Talang Jambe, Kecamatan Sukarami, Kota Palembang, Provinsi Sumatera Selatan
+18	SS	PLB	15 Ulu	LBUL0	SUMATERA	Kota Palembang	Jalan Seniman Amin Yahya. Komplek Dekranasda, Lorong Pinus 1. Blok HH 6 Kelurahan 15 Ulu, Kecamatan Seberang Ulu I, Kota Palembang, Sumatera Selatan 30257
+19	HUB	PLB	HUB Palembang	-	SUMATERA	Kab. Banyuasin	Jalan Tanah Mas RT. 02/RW. 01 Kelurahan Talang Kelapa, Kecamatan Talang Kelapa, Kabupaten Banyuasin, Provinsi Sumatera Selatan
+20	SS	JMB	Jelutung	JLTG0	SUMATERA	Kota Jambi	Jl. Gajah Mada No.88, Jelutung, Kec. Jelutung, Kota Jambi, Jambi 36124
+21	SS	JMB	Kenali Besar	KNLB0	SUMATERA	Kota Jambi	Jl. Lkr. Barat 3, Kenali Besar, Kec. Kota Baru, Kota Jambi, Jambi 36361
+22	SS	PLB	Bandar Agung	BDAG0	SUMATERA	Kab. Lahat	Bandar Agung, Lahat, Kabupaten Lahat, Sumatra Selatan 31419
+23	XS	JMB	Bakung Jaya	BKUJ0	SUMATERA	Kota Jambi	Jl. Sentosa, Perumahan Villa Sentosa Indah, Blok 1 No 6 RT.55, Kel. Bakung Jaya, Kec. Paal Merah
+24	SS	PKB	Simpang Baru 1	SPBR0	SUMATERA	Kota Pekanbaru	Jl. Merak Sakti No.Kelurahan, Simpang Baru, Kec. Tampan, Kota Pekanbaru, Riau 28292
+25	SS	PKB	Labuh Baru Timur	LBTM0	SUMATERA	Kota Pekanbaru	Jl. Pembangunan 45-51, Labuh Baru Tim., Kec. Payung Sekaki, Kota Pekanbaru, Riau 28123
+26	SS	PKB	Dumai Kota	DUKT0	SUMATERA	Kota Dumai	Jl. Kamboja RT. 014/RW. 00, Kelurahan Dumai Kota, Kecamatan Dumai Kota, Dumai, Riau
+27	SS	PKB	Tangkerang Labuai	TKLB0	SUMATERA	Kota Pekanbaru	Jalan Kelapa Sawit, Kelurahan Tangkerang Labuai, Kecamatan Bukit Raya, Kota Pekanbaru, Provinsi Riau
+28	XS	PKB	Tampan	TPAN0	SUMATERA	Kota Pekanbaru	Jalan Jambu No 2 Rt 003 Rw 007, Kelurahan Tampan, Kecamatan Payung Sekaki, Kota Pekanbaru, Riau
+29	HUB	PKB	HUB Pekanbaru	-	SUMATERA	Kota Pekanbaru	l. Kaharuddin Nst No.225 D-E, Perhentian Marpoyan, Kec. Marpoyan Damai, Kota Pekanbaru, Riau 28125

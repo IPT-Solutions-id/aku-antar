@@ -230,21 +230,20 @@ function parseNumericMetric(raw: string): number {
   return Number.isFinite(num) ? num : 0;
 }
 
-export function extractDailyMetricsFromSheet9(
-  sheetsByName: Record<string, ParsedSheetData>,
-): DailyPlacementMetric[] {
-  const sheet9 = findSheetByNames(sheetsByName, ['Sheet9']);
-  if (!sheet9 || sheet9.rows.length === 0) {
-    return [];
-  }
-
+function aggregateDailySheetBuckets(
+  sheet: ParsedSheetData | null,
+  dateKeys: string[],
+): Map<string, { kurirPlaced: number; dwPlaced: number; target: number }> {
   const byDate = new Map<
     string,
     { kurirPlaced: number; dwPlaced: number; target: number }
   >();
+  if (!sheet || sheet.rows.length === 0) {
+    return byDate;
+  }
 
-  for (const row of sheet9.rows) {
-    const isoDate = normalizeSpreadsheetDateToIso(getField(row, ['Date']));
+  for (const row of sheet.rows) {
+    const isoDate = normalizeSpreadsheetDateToIso(getField(row, dateKeys));
     if (!isoDate) continue;
 
     const alloc = parseNumericMetric(getField(row, ['Allocation', 'Alokasi']));
@@ -267,6 +266,12 @@ export function extractDailyMetricsFromSheet9(
     byDate.set(isoDate, bucket);
   }
 
+  return byDate;
+}
+
+function buildDailyMetricsArray(
+  byDate: Map<string, { kurirPlaced: number; dwPlaced: number; target: number }>,
+): DailyPlacementMetric[] {
   return Array.from(byDate.entries())
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([date, bucket]) => {
@@ -285,6 +290,35 @@ export function extractDailyMetricsFromSheet9(
         fulfillmentRate,
       };
     });
+}
+
+export function extractDailyMetricsFromSheet9(
+  sheetsByName: Record<string, ParsedSheetData>,
+): DailyPlacementMetric[] {
+  const sheet9 = findSheetByNames(sheetsByName, ['Sheet9']);
+  return buildDailyMetricsArray(aggregateDailySheetBuckets(sheet9, ['Date']));
+}
+
+export function extractDailyMetricsFromWorkbook(
+  sheetsByName: Record<string, ParsedSheetData>,
+): DailyPlacementMetric[] {
+  const sheet9 = findSheetByNames(sheetsByName, ['Sheet9']);
+  const recapMonitoring = findSheetByNames(sheetsByName, [
+    'RECAP ALLOCATION MONITORING',
+  ]);
+
+  const mergedByDate = aggregateDailySheetBuckets(sheet9, ['Date']);
+  const recapByDate = aggregateDailySheetBuckets(recapMonitoring, [
+    'Tanggal',
+    'Date',
+    'Kolom 1',
+  ]);
+
+  for (const [date, bucket] of recapByDate.entries()) {
+    mergedByDate.set(date, bucket);
+  }
+
+  return buildDailyMetricsArray(mergedByDate);
 }
 
 interface CandidateTalentDraft {

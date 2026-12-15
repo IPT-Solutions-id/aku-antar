@@ -14,6 +14,7 @@ import {
   Users,
 } from 'lucide-react';
 import { ANTARAJA_HUBS, SHIFT_OPTIONS } from '../data/seedData';
+import { ANTARAJA_STAGING_CODES } from '../utils/hubDirectoryLogic';
 import type {
   AttendanceRecapFilters,
   RecapPeriodGrouping,
@@ -35,6 +36,8 @@ import {
   getMonthInfoFromDate,
   getWeekBoundsFromDate,
 } from '../utils/talentLogic';
+import { SearchableDropdown } from './SearchableDropdown';
+import { SelectField } from './SelectField';
 
 interface AttendanceRecapViewProps {
   sessions: ShiftAttendanceSession[];
@@ -102,7 +105,10 @@ export function AttendanceRecapView({
   }, [sessions]);
 
   const hubOptions = useMemo(() => {
-    const set = new Set<string>(ANTARAJA_HUBS);
+    const set = new Set<string>([
+      ...ANTARAJA_STAGING_CODES,
+      ...ANTARAJA_HUBS,
+    ]);
     for (const s of sessions) {
       if (s.penempatan) set.add(s.penempatan);
     }
@@ -450,7 +456,7 @@ export function AttendanceRecapView({
                       dateFrom: e.target.value,
                     }))
                   }
-                  className="w-full rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-mono text-slate-800 focus:border-[#6E2B8B] focus:outline-none"
+                  className="h-9 w-full rounded-md border border-slate-200 bg-white px-2.5 text-xs font-mono text-slate-800 hover:border-slate-300 focus:border-[#6E2B8B] focus:outline-none focus:ring-2 focus:ring-[#6E2B8B]/15"
                 />
               </div>
 
@@ -471,7 +477,7 @@ export function AttendanceRecapView({
                       dateTo: e.target.value,
                     }))
                   }
-                  className="w-full rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-mono text-slate-800 focus:border-[#6E2B8B] focus:outline-none"
+                  className="h-9 w-full rounded-md border border-slate-200 bg-white px-2.5 text-xs font-mono text-slate-800 hover:border-slate-300 focus:border-[#6E2B8B] focus:outline-none focus:ring-2 focus:ring-[#6E2B8B]/15"
                 />
               </div>
             </>
@@ -498,7 +504,7 @@ export function AttendanceRecapView({
                     dateTo: val,
                   }));
                 }}
-                className="w-full rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-mono text-slate-800 focus:border-[#6E2B8B] focus:outline-none"
+                className="h-9 w-full rounded-md border border-slate-200 bg-white px-2.5 text-xs font-mono text-slate-800 hover:border-slate-300 focus:border-[#6E2B8B] focus:outline-none focus:ring-2 focus:ring-[#6E2B8B]/15"
               />
             </div>
           )}
@@ -533,7 +539,7 @@ export function AttendanceRecapView({
                     dateTo: bounds.endDate,
                   }));
                 }}
-                className="w-full rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-mono text-slate-800 focus:border-[#6E2B8B] focus:outline-none"
+                className="h-9 w-full rounded-md border border-slate-200 bg-white px-2.5 text-xs font-mono text-slate-800 hover:border-slate-300 focus:border-[#6E2B8B] focus:outline-none focus:ring-2 focus:ring-[#6E2B8B]/15"
               />
             </div>
           )}
@@ -568,7 +574,7 @@ export function AttendanceRecapView({
                     dateTo: bounds.end,
                   }));
                 }}
-                className="w-full rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-mono text-slate-800 focus:border-[#6E2B8B] focus:outline-none"
+                className="h-9 w-full rounded-md border border-slate-200 bg-white px-2.5 text-xs font-mono text-slate-800 hover:border-slate-300 focus:border-[#6E2B8B] focus:outline-none focus:ring-2 focus:ring-[#6E2B8B]/15"
               />
             </div>
           )}
@@ -580,7 +586,7 @@ export function AttendanceRecapView({
             >
               Posisi
             </label>
-            <select
+            <SelectField
               id="recap-posisi"
               value={filters.posisi}
               onChange={(e) =>
@@ -589,12 +595,12 @@ export function AttendanceRecapView({
                   posisi: e.target.value as 'Semua' | 'Kurir' | 'DW',
                 }))
               }
-              className="w-full rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-[#6E2B8B] focus:outline-none"
+              className="w-full"
             >
               <option value="Semua">Semua (Kurir &amp; DW)</option>
               <option value="Kurir">Kurir</option>
               <option value="DW">DW</option>
-            </select>
+            </SelectField>
           </div>
 
           <div>
@@ -604,13 +610,13 @@ export function AttendanceRecapView({
             >
               Shift
             </label>
-            <select
+            <SelectField
               id="recap-shift"
               value={filters.shift}
               onChange={(e) =>
                 setFilters((prev) => ({ ...prev, shift: e.target.value }))
               }
-              className="w-full rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-[#6E2B8B] focus:outline-none"
+              className="w-full"
             >
               <option value="Semua">Semua Shift</option>
               {SHIFT_OPTIONS.map((opt) => (
@@ -618,7 +624,7 @@ export function AttendanceRecapView({
                   {opt}
                 </option>
               ))}
-            </select>
+            </SelectField>
           </div>
 
           <div>
@@ -628,21 +634,17 @@ export function AttendanceRecapView({
             >
               Penempatan Hub
             </label>
-            <select
+            <SearchableDropdown
               id="recap-hub"
               value={filters.penempatan}
-              onChange={(e) =>
-                setFilters((prev) => ({ ...prev, penempatan: e.target.value }))
+              onChange={(val) =>
+                setFilters((prev) => ({ ...prev, penempatan: val }))
               }
-              className="w-full rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-[#6E2B8B] focus:outline-none"
-            >
-              <option value="Semua">Semua Hub</option>
-              {hubOptions.map((hub) => (
-                <option key={hub} value={hub}>
-                  {hub}
-                </option>
-              ))}
-            </select>
+              options={hubOptions}
+              allOption={{ value: 'Semua', label: 'Semua Hub' }}
+              searchPlaceholder="Cari Hub / Staging Code..."
+              className="w-full"
+            />
           </div>
 
           <div>
@@ -662,7 +664,7 @@ export function AttendanceRecapView({
                   setFilters((prev) => ({ ...prev, search: e.target.value }))
                 }
                 placeholder="Nama, NIK, Hub..."
-                className="w-full rounded border border-slate-200 bg-white pl-8 pr-2.5 py-1.5 text-xs text-slate-800 focus:border-[#6E2B8B] focus:outline-none"
+                className="h-9 w-full rounded-md border border-slate-200 bg-white pl-8 pr-2.5 text-xs text-slate-800 placeholder:text-slate-400 hover:border-slate-300 focus:border-[#6E2B8B] focus:outline-none focus:ring-2 focus:ring-[#6E2B8B]/15"
               />
             </div>
           </div>

@@ -27,6 +27,8 @@ import {
 } from '../utils/sheetLogic';
 import { buildWhatsAppUrl } from '../utils/talentLogic';
 import { DataSheetDetailDrawer } from './DataSheetDetailDrawer';
+import { SearchableDropdown } from './SearchableDropdown';
+import { SelectField } from './SelectField';
 
 interface DataSheetViewProps {
   tabs: SheetTabMeta[];
@@ -391,25 +393,26 @@ export function DataSheetView({
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             {tabs.length > 0 && (
-              <select
+              <SelectField
                 aria-label="Pilih sub-menu sheet"
                 value={activeSheetName || sheetData.meta.name}
                 onChange={(e) => onSelectSheet(e.target.value)}
-                className="rounded border border-slate-200 bg-white px-2.5 py-2 text-xs font-medium text-slate-700 focus:border-[#6E2B8B] focus:outline-none max-w-[210px]"
+                className="w-[215px]"
+                selectClassName="font-medium"
               >
                 {tabs.map((tab) => (
                   <option key={tab.name} value={tab.name}>
                     {tab.label} ({tab.rowCount})
                   </option>
                 ))}
-              </select>
+              </SelectField>
             )}
 
             {hasSensitiveColumns && (
               <button
                 type="button"
                 onClick={() => setShowFullSensitive((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 rounded border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap"
+                className="inline-flex h-9 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap"
               >
                 {showFullSensitive ? (
                   <>
@@ -538,7 +541,7 @@ export function DataSheetView({
               onChange={(e) => setSearch(e.target.value)}
               placeholder={`Cari di ${sheetData.meta.label}...`}
               aria-label={`Cari data di sheet ${sheetData.meta.label}`}
-              className="w-full rounded border border-slate-200 bg-white py-2 pl-9 pr-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#6E2B8B] focus:outline-none"
+              className="h-9 w-full rounded-md border border-slate-200 bg-white pl-9 pr-8 text-xs text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-[#6E2B8B] focus:outline-none focus:ring-2 focus:ring-[#6E2B8B]/15"
             />
             {search && (
               <button
@@ -553,31 +556,60 @@ export function DataSheetView({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {sheetData.filterColumnKey && primaryFilterOptions.length > 1 && (
-              <select
-                aria-label={`Filter ${sheetData.filterColumnKey}`}
-                value={primaryFilter}
-                onChange={(e) => setPrimaryFilter(e.target.value)}
-                className="rounded border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-700 focus:border-[#6E2B8B] focus:outline-none max-w-[190px]"
-              >
-                <option value="Semua">
-                  Semua {sheetData.filterColumnKey}
-                </option>
-                {primaryFilterOptions.map((opt) => (
-                  <option key={opt} value={opt}>
-                    {opt}
+            {sheetData.filterColumnKey &&
+              primaryFilterOptions.length > 1 &&
+              (primaryFilterOptions.length > 12 ? (
+                <SearchableDropdown
+                  ariaLabel={`Filter ${sheetData.filterColumnKey}`}
+                  value={primaryFilter}
+                  onChange={setPrimaryFilter}
+                  options={primaryFilterOptions}
+                  allOption={{
+                    value: 'Semua',
+                    label: `Semua ${sheetData.filterColumnKey}`,
+                  }}
+                  searchPlaceholder={`Cari ${sheetData.filterColumnKey}...`}
+                  className="w-[195px]"
+                />
+              ) : (
+                <SelectField
+                  aria-label={`Filter ${sheetData.filterColumnKey}`}
+                  value={primaryFilter}
+                  onChange={(e) => setPrimaryFilter(e.target.value)}
+                  className="max-w-[195px]"
+                >
+                  <option value="Semua">
+                    Semua {sheetData.filterColumnKey}
                   </option>
-                ))}
-              </select>
-            )}
+                  {primaryFilterOptions.map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
+                </SelectField>
+              ))}
 
             {sheetData.secondaryFilterColumnKey &&
-              secondaryFilterOptions.length > 1 && (
-                <select
+              secondaryFilterOptions.length > 1 &&
+              (secondaryFilterOptions.length > 12 ? (
+                <SearchableDropdown
+                  ariaLabel={`Filter ${sheetData.secondaryFilterColumnKey}`}
+                  value={secondaryFilter}
+                  onChange={setSecondaryFilter}
+                  options={secondaryFilterOptions}
+                  allOption={{
+                    value: 'Semua',
+                    label: `Semua ${sheetData.secondaryFilterColumnKey}`,
+                  }}
+                  searchPlaceholder={`Cari ${sheetData.secondaryFilterColumnKey}...`}
+                  className="w-[185px]"
+                />
+              ) : (
+                <SelectField
                   aria-label={`Filter ${sheetData.secondaryFilterColumnKey}`}
                   value={secondaryFilter}
                   onChange={(e) => setSecondaryFilter(e.target.value)}
-                  className="rounded border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-700 focus:border-[#6E2B8B] focus:outline-none max-w-[180px]"
+                  className="max-w-[185px]"
                 >
                   <option value="Semua">
                     Semua {sheetData.secondaryFilterColumnKey}
@@ -587,15 +619,15 @@ export function DataSheetView({
                       {opt}
                     </option>
                   ))}
-                </select>
-              )}
+                </SelectField>
+              ))}
 
             {sheetData.statusColumnKey && statusFilterOptions.length > 1 && (
-              <select
+              <SelectField
                 aria-label="Filter Status"
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="rounded border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-700 focus:border-[#6E2B8B] focus:outline-none"
+                className="max-w-[165px]"
               >
                 <option value="Semua">Semua Status</option>
                 {statusFilterOptions.map((opt) => (
@@ -603,11 +635,11 @@ export function DataSheetView({
                     {opt}
                   </option>
                 ))}
-              </select>
+              </SelectField>
             )}
 
             {(sheetData.meta.issueCount > 0 || sheetData.meta.isRecruitment) && (
-              <select
+              <SelectField
                 aria-label="Filter Kualitas Data"
                 value={qualityFilter}
                 onChange={(e) =>
@@ -615,21 +647,21 @@ export function DataSheetView({
                     e.target.value as 'Semua' | 'Valid' | 'Perlu Cek',
                   )
                 }
-                className="rounded border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-700 focus:border-[#6E2B8B] focus:outline-none"
+                className="max-w-[175px]"
               >
                 <option value="Semua">Semua Kualitas Data</option>
                 <option value="Valid">Data Valid</option>
                 <option value="Perlu Cek">
                   Perlu Cek ({sheetData.meta.issueCount})
                 </option>
-              </select>
+              </SelectField>
             )}
 
             {sheetData.columns.length > 10 && (
               <button
                 type="button"
                 onClick={() => setShowAllColumns((prev) => !prev)}
-                className={`rounded border px-2.5 py-2 text-xs font-medium whitespace-nowrap transition-colors ${
+                className={`h-9 rounded-md border px-2.5 text-xs font-medium whitespace-nowrap transition-colors ${
                   showAllColumns
                     ? 'border-[#6E2B8B] bg-[#6E2B8B]/10 text-[#6E2B8B]'
                     : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
@@ -645,7 +677,7 @@ export function DataSheetView({
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="inline-flex items-center gap-1 rounded border border-slate-200 bg-white px-2.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="inline-flex h-9 items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Reset</span>
@@ -775,16 +807,17 @@ export function DataSheetView({
                   Menampilkan {startRowDisplay}–{endRowDisplay} dari{' '}
                   {filteredRows.length.toLocaleString('id-ID')} baris
                 </span>
-                <select
+                <SelectField
+                  size="sm"
                   aria-label="Jumlah baris per halaman"
                   value={pageSize}
                   onChange={(e) => setPageSize(Number(e.target.value))}
-                  className="rounded border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700"
+                  className="w-[95px]"
                 >
                   <option value={25}>25 / hal</option>
                   <option value={50}>50 / hal</option>
                   <option value={100}>100 / hal</option>
-                </select>
+                </SelectField>
               </div>
 
               <div className="flex items-center gap-1.5">

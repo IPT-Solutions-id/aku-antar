@@ -6,6 +6,7 @@ import {
   ChevronsLeft,
   ClipboardCheck,
   Clock,
+  Compass,
   CreditCard,
   FileSpreadsheet,
   Globe,
@@ -27,6 +28,7 @@ export type ActiveNavView =
   | 'data-sheet'
   | 'dw-portal'
   | 'dw-vendor'
+  | 'hub-directory'
   | 'hubs'
   | 'payroll';
 
@@ -85,6 +87,7 @@ export function Sidebar({
     { id: 'overview', label: 'Database & Performa', icon: LayoutDashboard },
     { id: 'dw-portal', label: 'Portal DW (STR)', icon: Globe },
     { id: 'dw-vendor', label: 'Portal Vendor DW', icon: Store },
+    { id: 'hub-directory', label: 'Daftar Hub & Staging', icon: Compass },
     { id: 'hubs', label: 'Sebaran Penempatan', icon: MapPin },
     { id: 'payroll', label: 'Data Bank & Rekening', icon: CreditCard },
   ];

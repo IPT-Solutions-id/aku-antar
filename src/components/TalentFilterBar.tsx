@@ -1,5 +1,6 @@
 import { RotateCcw, Search } from 'lucide-react';
 import type { TalentFilters, TalentStats } from '../types/talent';
+import { SearchableDropdown } from './SearchableDropdown';
 
 interface TalentFilterBarProps {
   filters: TalentFilters;
@@ -102,7 +103,7 @@ export function TalentFilterBar({
           </div>
         </div>
 
-        {/* Search + Hub Selector + Privacy Toggle */}
+        {/* Search + Hub Selector */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
           <div className="relative flex-1 sm:w-64">
             <Search className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
@@ -114,25 +115,20 @@ export function TalentFilterBar({
                 onChangeFilters({ ...filters, search: e.target.value })
               }
               placeholder="Cari nama, NIK, HP, rekening..."
-              className="w-full rounded border border-slate-200 bg-white pl-8 pr-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#6E2B8B] focus:outline-none"
+              className="h-9 w-full rounded-md border border-slate-200 bg-white pl-8 pr-3 text-xs text-slate-900 placeholder:text-slate-400 hover:border-slate-300 focus:border-[#6E2B8B] focus:outline-none focus:ring-2 focus:ring-[#6E2B8B]/15"
             />
           </div>
 
-          <select
-            aria-label="Filter lokasi penempatan Hub ANTARAJA"
+          <SearchableDropdown
+            ariaLabel="Filter lokasi penempatan Hub ANTARAJA"
             value={filters.penempatan}
-            onChange={(e) =>
-              onChangeFilters({ ...filters, penempatan: e.target.value })
-            }
-            className="rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-[#6E2B8B] focus:outline-none"
-          >
-            <option value="Semua">Semua Penempatan Hub</option>
-            {hubOptions.map((hub) => (
-              <option key={hub} value={hub}>
-                {hub}
-              </option>
-            ))}
-          </select>
+            onChange={(val) => onChangeFilters({ ...filters, penempatan: val })}
+            options={hubOptions}
+            allOption={{ value: 'Semua', label: 'Semua Penempatan Hub' }}
+            searchPlaceholder="Cari Penempatan Hub..."
+            className="w-full sm:w-[230px]"
+            menuAlign="right"
+          />
         </div>
       </div>
 

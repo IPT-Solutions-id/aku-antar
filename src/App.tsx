@@ -10,6 +10,7 @@ import { AnterajaPortalView } from './components/AnterajaPortalView';
 import { AttendanceRecapView } from './components/AttendanceRecapView';
 import { AttendanceShiftView } from './components/AttendanceShiftView';
 import { DataSheetView } from './components/DataSheetView';
+import { HubDirectoryView } from './components/HubDirectoryView';
 import { KpiSummaryStrip } from './components/KpiSummaryStrip';
 import {
   BankVerificationView,
@@ -66,7 +67,7 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [filters, setFilters] = useState<TalentFilters>(DEFAULT_FILTERS);
-  const [timeframe, setTimeframe] = useState<7 | 14 | 30>(14);
+  const [timeframe, setTimeframe] = useState<7 | 14 | 30 | 'all'>(14);
 
   const [togglingId, setTogglingId] = useState<string | null>(null);
   const [selectedTalent, setSelectedTalent] = useState<TalentRecord | null>(
@@ -74,6 +75,9 @@ export default function App() {
   );
   const [formModalOpen, setFormModalOpen] = useState(false);
   const [editingTalent, setEditingTalent] = useState<TalentRecord | null>(null);
+  const [preselectedKurirHub, setPreselectedKurirHub] = useState<string | null>(
+    null,
+  );
 
   const [sheetTabs, setSheetTabs] = useState<SheetTabMeta[]>([]);
   const [spreadsheetUrl, setSpreadsheetUrl] = useState(
@@ -618,6 +622,8 @@ export default function App() {
                     'Portal DW ANTARAJA (HUBCODE: STR)'}
                   {activeView === 'dw-vendor' &&
                     'Portal Vendor DW ANTARAJA'}
+                  {activeView === 'hub-directory' &&
+                    'Daftar Hub & Staging ANTARAJA'}
                   {activeView === 'hubs' && 'Sebaran Penempatan Hub ANTARAJA'}
                   {activeView === 'payroll' &&
                     'Verifikasi Data Bank & Rekening'}
@@ -740,6 +746,10 @@ export default function App() {
                 onExportCsv={(filtered) =>
                   handleExportAttendanceCsv(filtered, 'Kurir')
                 }
+                preselectedStagingCode={preselectedKurirHub}
+                onConsumePreselectedStagingCode={() =>
+                  setPreselectedKurirHub(null)
+                }
               />
             )}
 
@@ -791,6 +801,15 @@ export default function App() {
 
             {activeView === 'dw-vendor' && (
               <AnterajaPortalView mode="vendor" />
+            )}
+
+            {activeView === 'hub-directory' && (
+              <HubDirectoryView
+                onOpenKurirAttendance={(stagingCode) => {
+                  setPreselectedKurirHub(stagingCode);
+                  setActiveView('attendance-kurir');
+                }}
+              />
             )}
 
             {activeView === 'hubs' && (

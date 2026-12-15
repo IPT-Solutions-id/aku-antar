@@ -150,3 +150,25 @@ test('parseCsvBufferAsSheet parses real attached CSV cleanly', () => {
   assert.ok(parsed.columns.some((c) => c.label === 'Penempatan HUB'));
   assert.ok(parsed.meta.issueCount > 40);
 });
+
+test('parseRawGridSheet infers blank date header as Tanggal and filters stray single-letter typo rows', () => {
+  const rows = [
+    ['', 'Vendor', 'Region', 'Location', 'Position', 'Allocation', 'Absensi', 'Paid', 'Fulfillment (%)'],
+    ['10/12/2026', 'AKU', 'JABODETABEK', 'SWKY0', 'Satria SS', '1', '1', '0', '100.00'],
+    ['12/14/2026', 'AKU', 'SUMATERA', 'KDON0', 'Satria SS', '3', '3', '3', '100.00'],
+    ['', '', '', 'Z', '', '', '', '', ''],
+  ];
+
+  assert.equal(getSheetCategory('RECAP ALLOCATION MONITORING'), 'Laporan & Rekap');
+  const parsed = parseRawGridSheet(
+    'RECAP ALLOCATION MONITORING',
+    rows,
+    '2026-12-14T00:00:00Z',
+    'google-sheet',
+  );
+  assert.equal(parsed.columns[0].label, 'Tanggal');
+  assert.equal(parsed.columns[0].kind, 'date');
+  assert.equal(parsed.rows.length, 2);
+  assert.equal(parsed.rows[1].record['Tanggal'], '12/14/2026');
+});
+

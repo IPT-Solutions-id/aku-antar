@@ -88,6 +88,8 @@ export function getSheetCategory(sheetName: string): SheetCategory {
     lower.includes('dashboard') ||
     lower.includes('ringkasan') ||
     lower.includes('report') ||
+    lower.includes('recap') ||
+    lower.includes('monitoring') ||
     lower === 'sheet9'
   ) {
     return 'Laporan & Rekap';
@@ -451,17 +453,41 @@ export function parseRawGridSheet(
     }
   }
 
+  const keptCount = keptColIndices.length;
+  const filteredBodyRows = bodyCandidateRows.filter((rawRow) => {
+    if (keptCount < 5) return true;
+    const nonEmptyCells = keptColIndices
+      .map((origIdx) => (rawRow[origIdx] || '').trim())
+      .filter(Boolean);
+    if (
+      nonEmptyCells.length === 1 &&
+      nonEmptyCells[0].length <= 2 &&
+      !/\d/.test(nonEmptyCells[0])
+    ) {
+      return false;
+    }
+    return true;
+  });
+
   const usedKeys = new Map<string, number>();
   const columns: SheetColumnDef[] = keptColIndices.map((origIdx, colPos) => {
     const rawHeader = (rawHeaderRow[origIdx] || '').trim();
-    const label = normalizeHeaderLabel(rawHeader, origIdx);
-    const seen = usedKeys.get(label) || 0;
-    usedKeys.set(label, seen + 1);
-    const uniqueKey = seen > 0 ? `${label} (${seen + 1})` : label;
-    const sampleValues = bodyCandidateRows
+    const sampleValues = filteredBodyRows
       .slice(0, 20)
       .map((r) => (r[origIdx] || '').trim())
       .filter(Boolean);
+    const inferredDateHeader =
+      !rawHeader &&
+      origIdx === 0 &&
+      sampleValues.some((v) =>
+        /^\d{1,2}\/\d{1,2}\/\d{2,4}(?:\s|$)|^\d{4}-\d{2}-\d{2}/.test(v),
+      );
+    const label = inferredDateHeader
+      ? 'Tanggal'
+      : normalizeHeaderLabel(rawHeader, origIdx);
+    const seen = usedKeys.get(label) || 0;
+    usedKeys.set(label, seen + 1);
+    const uniqueKey = seen > 0 ? `${label} (${seen + 1})` : label;
     const kind = detectColumnKind(label, sampleValues);
     const sensitive = isSensitiveColumn(label, kind);
 
@@ -469,7 +495,7 @@ export function parseRawGridSheet(
       index: colPos,
       key: uniqueKey,
       label: seen > 0 ? `${label} (${seen + 1})` : label,
-      rawHeader: rawHeader || `Kolom ${origIdx + 1}`,
+      rawHeader: rawHeader || (inferredDateHeader ? 'Tanggal' : `Kolom ${origIdx + 1}`),
       kind,
       sensitive,
     };
@@ -487,7 +513,7 @@ export function parseRawGridSheet(
     const nikCol = columns.find((c) => c.key === nikKey);
     if (nikCol) {
       const origColIdx = keptColIndices[nikCol.index];
-      for (const r of bodyCandidateRows) {
+      for (const r of filteredBodyRows) {
         const val = (r[origColIdx] || '').trim();
         if (/^\d{16}$/.test(val)) {
           nikCounts.set(val, (nikCounts.get(val) || 0) + 1);
@@ -497,7 +523,7 @@ export function parseRawGridSheet(
   }
 
   let issueCount = 0;
-  const rows: ParsedSheetRow[] = bodyCandidateRows.map((rawRow, rowIdx) => {
+  const rows: ParsedSheetRow[] = filteredBodyRows.map((rawRow, rowIdx) => {
     const cells = keptColIndices.map((origIdx) => (rawRow[origIdx] || '').trim());
     const record: Record<string, string> = {};
     columns.forEach((col, i) => {

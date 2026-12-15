@@ -3,9 +3,9 @@ import type { DailyPlacementMetric } from '../types/talent';
 
 interface PlacementTrendChartProps {
   metrics: DailyPlacementMetric[];
-  timeframe: 7 | 14 | 30;
+  timeframe: 7 | 14 | 30 | 'all';
   loading?: boolean;
-  onChangeTimeframe: (days: 7 | 14 | 30) => void;
+  onChangeTimeframe: (days: 7 | 14 | 30 | 'all') => void;
 }
 
 export function PlacementTrendChart({
@@ -63,7 +63,7 @@ export function PlacementTrendChart({
   const plotHeight = chartHeight - padTop - padBottom;
 
   const stepWidth = metrics.length > 0 ? plotWidth / metrics.length : plotWidth;
-  const barGap = timeframe === 30 ? 1.5 : 3;
+  const barGap = metrics.length > 20 ? 1.5 : 3;
   const barWidth = Math.max(
     4,
     Math.min(18, Math.floor((stepWidth * 0.64 - barGap) / 2)),
@@ -139,7 +139,7 @@ export function PlacementTrendChart({
             aria-label="Rentang waktu grafik"
             className="inline-flex items-center bg-slate-100 p-0.5 rounded border border-slate-200"
           >
-            {([7, 14, 30] as const).map((days) => (
+            {([7, 14, 30, 'all'] as const).map((days) => (
               <button
                 key={days}
                 type="button"
@@ -153,7 +153,7 @@ export function PlacementTrendChart({
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                {days} Hari
+                {days === 'all' ? 'Semua' : `${days} Hari`}
               </button>
             ))}
           </div>
@@ -276,10 +276,10 @@ export function PlacementTrendChart({
                 (selectedIndex === null && idx === metrics.length - 1);
 
               const showXLabel =
-                timeframe === 7 ||
-                timeframe === 14 ||
-                idx % 3 === 0 ||
-                idx === metrics.length - 1;
+                metrics.length <= 16 ||
+                (metrics.length <= 32
+                  ? idx % 3 === 0 || idx === metrics.length - 1
+                  : idx % 5 === 0 || idx === metrics.length - 1);
 
               return (
                 <g
@@ -322,8 +322,8 @@ export function PlacementTrendChart({
                     />
                   )}
 
-                  {/* Per-bar value labels on 7 and 14 day views */}
-                  {timeframe !== 30 && (
+                  {/* Per-bar value labels on compact views */}
+                  {metrics.length <= 16 && (
                     <>
                       <text
                         x={kurirX + barWidth / 2}

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Calendar,
@@ -13,6 +13,10 @@ import {
   Users,
 } from 'lucide-react';
 import { ANTARAJA_HUBS, SHIFT_OPTIONS } from '../data/seedData';
+import {
+  ANTARAJA_STAGING_CODES,
+  buildKurirHubFilterOptions,
+} from '../utils/hubDirectoryLogic';
 import type {
   AttendancePersonStatus,
   ShiftAttendanceFormInput,
@@ -30,6 +34,8 @@ import {
   matchesShiftFilter,
   validateSessionAttendanceConflicts,
 } from '../utils/talentLogic';
+import { SearchableDropdown } from './SearchableDropdown';
+import { SelectField } from './SelectField';
 
 interface AttendanceShiftViewProps {
   posisi: TalentPosition;
@@ -45,6 +51,8 @@ interface AttendanceShiftViewProps {
   ) => Promise<{ ok: boolean; message?: string }>;
   onDeleteSession: (id: string) => Promise<void>;
   onExportCsv: (filteredSessions: ShiftAttendanceSession[]) => void;
+  preselectedStagingCode?: string | null;
+  onConsumePreselectedStagingCode?: () => void;
 }
 
 export function AttendanceShiftView({
@@ -56,7 +64,13 @@ export function AttendanceShiftView({
   onUpdateSession,
   onDeleteSession,
   onExportCsv,
+  preselectedStagingCode,
+  onConsumePreselectedStagingCode,
 }: AttendanceShiftViewProps) {
+  const defaultKurirHub = ANTARAJA_STAGING_CODES.includes('KBYB0')
+    ? 'KBYB0'
+    : ANTARAJA_STAGING_CODES[0] ?? 'KBYB0';
+
   const [dateFilter, setDateFilter] = useState<string>('');
   const [shiftFilter, setShiftFilter] = useState<string>('Semua');
   const [hubFilter, setHubFilter] = useState<string>('Semua');
@@ -67,10 +81,26 @@ export function AttendanceShiftView({
   const [newShift, setNewShift] = useState(SHIFT_OPTIONS[0]);
   const [newJamMulai, setNewJamMulai] = useState('');
   const [newJamSelesai, setNewJamSelesai] = useState('');
-  const [newPenempatan, setNewPenempatan] = useState(ANTARAJA_HUBS[0]);
+  const [newPenempatan, setNewPenempatan] = useState(
+    posisi === 'Kurir' ? defaultKurirHub : ANTARAJA_HUBS[0],
+  );
   const [newRequestMp, setNewRequestMp] = useState('4');
   const [createError, setCreateError] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
+
+  useEffect(() => {
+    if (posisi === 'Kurir' && !ANTARAJA_STAGING_CODES.includes(newPenempatan)) {
+      setNewPenempatan(defaultKurirHub);
+    }
+  }, [posisi, defaultKurirHub, newPenempatan]);
+
+  useEffect(() => {
+    if (posisi === 'Kurir' && preselectedStagingCode) {
+      setNewPenempatan(preselectedStagingCode);
+      setShowCreateForm(true);
+      onConsumePreselectedStagingCode?.();
+    }
+  }, [posisi, preselectedStagingCode, onConsumePreselectedStagingCode]);
 
   // Inline schedule edit state per session
   const [editingScheduleId, setEditingScheduleId] = useState<string | null>(
@@ -111,7 +141,16 @@ export function AttendanceShiftView({
   );
 
   const availableHubs = useMemo(() => {
-    const set = new Set<string>(ANTARAJA_HUBS);
+    if (posisi === 'Kurir') {
+      return buildKurirHubFilterOptions(
+        positionSessions.map((s) => s.penempatan),
+        ANTARAJA_STAGING_CODES,
+      );
+    }
+    const set = new Set<string>([
+      ...ANTARAJA_HUBS,
+      ...ANTARAJA_STAGING_CODES,
+    ]);
     for (const s of positionSessions) {
       if (s.penempatan) set.add(s.penempatan);
     }
@@ -119,7 +158,7 @@ export function AttendanceShiftView({
       if (t.penempatan) set.add(t.penempatan);
     }
     return Array.from(set).sort((a, b) => a.localeCompare(b, 'id'));
-  }, [positionSessions, talents]);
+  }, [posisi, positionSessions, talents]);
 
   const positionTalents = useMemo(() => {
     return talents
@@ -430,7 +469,7 @@ export function AttendanceShiftView({
               type="date"
               value={dateFilter}
               onChange={(e) => setDateFilter(e.target.value)}
-              className="rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-mono text-slate-800 focus:border-[#6E2B8B] focus:outline-none"
+              className="h-9 rounded-md border border-slate-200 bg-white px-2.5 text-xs font-mono text-slate-800 hover:border-slate-300 focus:border-[#6E2B8B] focus:outline-none focus:ring-2 focus:ring-[#6E2B8B]/15"
             />
             {dateFilter && (
               <button
@@ -443,11 +482,11 @@ export function AttendanceShiftView({
             )}
           </div>
 
-          <select
+          <SelectField
             aria-label="Filter shift absensi"
             value={shiftFilter}
             onChange={(e) => setShiftFilter(e.target.value)}
-            className="rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-[#6E2B8B] focus:outline-none"
+            className="w-[132px]"
           >
             <option value="Semua">Semua Shift</option>
             {SHIFT_OPTIONS.map((opt) => (
@@ -455,28 +494,35 @@ export function AttendanceShiftView({
                 {opt}
               </option>
             ))}
-          </select>
+          </SelectField>
 
-          <select
-            aria-label="Filter penempatan Hub absensi"
+          <SearchableDropdown
+            ariaLabel="Filter penempatan Hub absensi"
             value={hubFilter}
-            onChange={(e) => setHubFilter(e.target.value)}
-            className="rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-[#6E2B8B] focus:outline-none"
-          >
-            <option value="Semua">Semua Penempatan Hub</option>
-            {availableHubs.map((hub) => (
-              <option key={hub} value={hub}>
-                {hub}
-              </option>
-            ))}
-          </select>
+            onChange={setHubFilter}
+            options={availableHubs}
+            allOption={{
+              value: 'Semua',
+              label:
+                posisi === 'Kurir'
+                  ? 'Semua Staging Code'
+                  : 'Semua Penempatan Hub',
+            }}
+            searchPlaceholder={
+              posisi === 'Kurir'
+                ? 'Cari Staging Code (KEMB0)...'
+                : 'Cari Penempatan Hub...'
+            }
+            mono={posisi === 'Kurir'}
+            className="w-[210px]"
+          />
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             onClick={() => onExportCsv(filteredSessions)}
-            className="inline-flex items-center gap-1.5 rounded border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap"
           >
             <Download className="h-3.5 w-3.5 text-slate-500" />
             <span>Export CSV Absensi</span>
@@ -485,7 +531,7 @@ export function AttendanceShiftView({
           <button
             type="button"
             onClick={() => setShowCreateForm((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 rounded bg-[#6E2B8B] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#5B2174] whitespace-nowrap"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#6E2B8B] px-3.5 text-xs font-semibold text-white hover:bg-[#5B2174] whitespace-nowrap"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Buat Sesi Shift {posisi}</span>
@@ -527,7 +573,7 @@ export function AttendanceShiftView({
             </div>
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 items-end">
             <div>
               <label
                 htmlFor="shift-ke"
@@ -535,18 +581,20 @@ export function AttendanceShiftView({
               >
                 Shift *
               </label>
-              <select
+              <SelectField
                 id="shift-ke"
+                variant="form"
                 value={newShift}
                 onChange={(e) => setNewShift(e.target.value)}
-                className="w-full rounded border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-[#6E2B8B] focus:outline-none"
+                className="w-full"
+                selectClassName="font-medium"
               >
                 {SHIFT_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>
                     {opt}
                   </option>
                 ))}
-              </select>
+              </SelectField>
             </div>
 
             <div>
@@ -561,7 +609,7 @@ export function AttendanceShiftView({
                 type="date"
                 value={newTanggal}
                 onChange={(e) => setNewTanggal(e.target.value)}
-                className="w-full rounded border border-slate-300 px-3 py-2 text-xs font-mono text-slate-900 focus:border-[#6E2B8B] focus:outline-none"
+                className="h-9 w-full rounded-md border border-slate-300 bg-white px-3 text-xs font-mono text-slate-900 focus:border-[#6E2B8B] focus:outline-none focus:ring-2 focus:ring-[#6E2B8B]/15"
               />
             </div>
 
@@ -577,7 +625,7 @@ export function AttendanceShiftView({
                 type="time"
                 value={newJamMulai}
                 onChange={(e) => setNewJamMulai(e.target.value)}
-                className="w-full rounded border border-slate-300 px-3 py-2 text-xs font-mono text-slate-900 focus:border-[#6E2B8B] focus:outline-none"
+                className="h-9 w-full rounded-md border border-slate-300 bg-white px-3 text-xs font-mono text-slate-900 focus:border-[#6E2B8B] focus:outline-none focus:ring-2 focus:ring-[#6E2B8B]/15"
               />
             </div>
 
@@ -593,7 +641,7 @@ export function AttendanceShiftView({
                 type="time"
                 value={newJamSelesai}
                 onChange={(e) => setNewJamSelesai(e.target.value)}
-                className="w-full rounded border border-slate-300 px-3 py-2 text-xs font-mono text-slate-900 focus:border-[#6E2B8B] focus:outline-none"
+                className="h-9 w-full rounded-md border border-slate-300 bg-white px-3 text-xs font-mono text-slate-900 focus:border-[#6E2B8B] focus:outline-none focus:ring-2 focus:ring-[#6E2B8B]/15"
               />
             </div>
 
@@ -602,22 +650,35 @@ export function AttendanceShiftView({
                 htmlFor="shift-hub"
                 className="block text-xs font-medium text-slate-700 mb-1"
               >
-                Penempatan Hub *
+                {posisi === 'Kurir'
+                  ? 'Staging Code Hub *'
+                  : 'Penempatan Hub *'}
               </label>
-              <input
-                id="shift-hub"
-                type="text"
-                list="att-hub-options-list"
-                value={newPenempatan}
-                onChange={(e) => setNewPenempatan(e.target.value)}
-                placeholder="Pilih Hub ANTARAJA"
-                className="w-full rounded border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-[#6E2B8B] focus:outline-none"
-              />
-              <datalist id="att-hub-options-list">
-                {availableHubs.map((hub) => (
-                  <option key={hub} value={hub} />
-                ))}
-              </datalist>
+              {posisi === 'Kurir' ? (
+                <SearchableDropdown
+                  id="shift-hub"
+                  variant="form"
+                  mono
+                  value={newPenempatan}
+                  onChange={setNewPenempatan}
+                  options={ANTARAJA_STAGING_CODES}
+                  placeholder="Pilih Staging Code"
+                  searchPlaceholder="Cari Staging Code (KEMB0)..."
+                  className="w-full"
+                />
+              ) : (
+                <SearchableDropdown
+                  id="shift-hub"
+                  variant="form"
+                  value={newPenempatan}
+                  onChange={setNewPenempatan}
+                  options={availableHubs}
+                  allowCustomValue
+                  placeholder="Pilih Hub ANTARAJA"
+                  searchPlaceholder="Cari Hub atau ketik baru..."
+                  className="w-full"
+                />
+              )}
             </div>
 
             <div>
@@ -633,7 +694,7 @@ export function AttendanceShiftView({
                 min={1}
                 value={newRequestMp}
                 onChange={(e) => setNewRequestMp(e.target.value)}
-                className="w-full rounded border border-slate-300 px-3 py-2 text-xs font-mono text-slate-900 focus:border-[#6E2B8B] focus:outline-none"
+                className="h-9 w-full rounded-md border border-slate-300 bg-white px-3 text-xs font-mono text-slate-900 focus:border-[#6E2B8B] focus:outline-none focus:ring-2 focus:ring-[#6E2B8B]/15"
               />
             </div>
           </div>
@@ -855,18 +916,19 @@ export function AttendanceShiftView({
                         >
                           Shift
                         </label>
-                        <select
+                        <SelectField
                           id={`edit-shift-${session.id}`}
+                          variant="form"
                           value={editShift}
                           onChange={(e) => setEditShift(e.target.value)}
-                          className="rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-[#6E2B8B] focus:outline-none"
+                          className="w-[125px]"
                         >
                           {SHIFT_OPTIONS.map((opt) => (
                             <option key={opt} value={opt}>
                               {opt}
                             </option>
                           ))}
-                        </select>
+                        </SelectField>
                       </div>
 
                       <div>
@@ -881,7 +943,7 @@ export function AttendanceShiftView({
                           type="date"
                           value={editTanggal}
                           onChange={(e) => setEditTanggal(e.target.value)}
-                          className="rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-mono text-slate-900 focus:border-[#6E2B8B] focus:outline-none"
+                          className="h-9 rounded-md border border-slate-300 bg-white px-2.5 text-xs font-mono text-slate-900 focus:border-[#6E2B8B] focus:outline-none focus:ring-2 focus:ring-[#6E2B8B]/15"
                         />
                       </div>
 
@@ -897,7 +959,7 @@ export function AttendanceShiftView({
                           type="time"
                           value={editJamMulai}
                           onChange={(e) => setEditJamMulai(e.target.value)}
-                          className="rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-mono text-slate-900 focus:border-[#6E2B8B] focus:outline-none"
+                          className="h-9 rounded-md border border-slate-300 bg-white px-2.5 text-xs font-mono text-slate-900 focus:border-[#6E2B8B] focus:outline-none focus:ring-2 focus:ring-[#6E2B8B]/15"
                         />
                       </div>
 
@@ -913,7 +975,7 @@ export function AttendanceShiftView({
                           type="time"
                           value={editJamSelesai}
                           onChange={(e) => setEditJamSelesai(e.target.value)}
-                          className="rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-mono text-slate-900 focus:border-[#6E2B8B] focus:outline-none"
+                          className="h-9 rounded-md border border-slate-300 bg-white px-2.5 text-xs font-mono text-slate-900 focus:border-[#6E2B8B] focus:outline-none focus:ring-2 focus:ring-[#6E2B8B]/15"
                         />
                       </div>
 
@@ -921,7 +983,7 @@ export function AttendanceShiftView({
                         <button
                           type="button"
                           onClick={() => setEditingScheduleId(null)}
-                          className="rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100"
+                          className="h-9 rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-600 hover:bg-slate-100"
                         >
                           Batal
                         </button>
@@ -933,7 +995,7 @@ export function AttendanceShiftView({
                             !editJamMulai.trim() ||
                             !editJamSelesai.trim()
                           }
-                          className="rounded bg-[#6E2B8B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#5B2174] disabled:opacity-50"
+                          className="h-9 rounded-md bg-[#6E2B8B] px-3.5 text-xs font-semibold text-white hover:bg-[#5B2174] disabled:opacity-50"
                         >
                           Simpan Jadwal
                         </button>
@@ -1146,7 +1208,8 @@ export function AttendanceShiftView({
                                 · {person.noRekening}
                               </td>
                               <td className="py-2.5 px-2.5">
-                                <select
+                                <SelectField
+                                  size="sm"
                                   aria-label={`Status kehadiran ${person.namaLengkap}`}
                                   value={person.status}
                                   onChange={(e) =>
@@ -1156,18 +1219,20 @@ export function AttendanceShiftView({
                                       e.target.value as AttendancePersonStatus,
                                     )
                                   }
-                                  className={`rounded border px-2 py-1 text-[11px] font-semibold focus:outline-none ${
+                                  tone={
                                     person.status === 'Hadir'
-                                      ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                                      ? 'emerald'
                                       : person.status === 'Backup'
-                                        ? 'border-sky-200 bg-sky-50 text-sky-800'
-                                        : 'border-red-200 bg-red-50 text-red-700'
-                                  }`}
+                                        ? 'sky'
+                                        : 'red'
+                                  }
+                                  className="w-[96px]"
+                                  selectClassName="font-semibold"
                                 >
                                   <option value="Hadir">Hadir</option>
                                   <option value="Backup">Backup</option>
                                   <option value="Batal">Batal</option>
-                                </select>
+                                </SelectField>
                               </td>
                               <td className="py-2.5 pl-2.5 pr-4 text-right">
                                 <button
